@@ -702,7 +702,7 @@
     "category": "feedback",
     "base": "base-ui",
     "renders": "no visible element until a toast is shown; renders a viewport in a portal",
-    "composition": "Place `<Toast>` once near the app root, inside Providers. Then call `useToast()` anywhere below it: `const { show, add, close, update, promise } = useToast()`. `show({ title, description?, type?, tone?, timeout?, priority?, startIcon?, endIcon?, actionProps? })`; `type` renders the status icon for success, info, warning, danger and loading. `actionProps` adds an action button, and `promise(value, { loading, success, error })` keeps one toast in sync with a promise. Icons are generated icons without `size`.",
+    "composition": "Place `<Toast>` once near the app root, inside Providers. Then call `useToast()` anywhere below it: `const { show, add, close, update, promise } = useToast()`. `show({ title, description?, type?, timeout?, priority?, startIcon?, endIcon?, actionProps? })`; `type` renders the status icon for success, info, warning, danger and loading. `actionProps` adds an action button, and `promise(value, { loading, success, error })` keeps one toast in sync with a promise. Icons are generated icons without `size`.",
     "whenToUse": "Short-lived feedback after an action.",
     "avoid": [
       "Messages that must stay: use Alert.",
@@ -735,7 +735,7 @@
     "category": "feedback",
     "base": "base-ui",
     "renders": "hook, renders nothing",
-    "composition": "`const { show, add, close, update, promise } = useToast(); show({ title, description?, type?, tone?, timeout?, priority?, startIcon?, endIcon?, actionProps? })`. `type` renders the status icon for success, info, warning, danger and loading. `actionProps` adds an action button; `promise(value, { loading, success, error })` keeps one toast in sync with a promise. Icons are generated icons without `size`.",
+    "composition": "`const { show, add, close, update, promise } = useToast(); show({ title, description?, type?, timeout?, priority?, startIcon?, endIcon?, actionProps? })`. `type` renders the status icon for success, info, warning, danger and loading. `actionProps` adds an action button; `promise(value, { loading, success, error })` keeps one toast in sync with a promise. Icons are generated icons without `size`.",
     "whenToUse": "Showing a toast after an action finishes. Call it below `<Toast>`.",
     "avoid": [
       "Calling it outside `<Toast>`.",

@@ -29,12 +29,10 @@ export type ToastOptions = {
   description?: ReactNode;
   /**
    * Meaning of the toast. It also selects the status icon and changes the accent, so it never
-   * relies on color alone. `tone` is kept as an alias.
+   * relies on color alone.
    * @default "neutral"
    */
   type?: ToastTone;
-  /** Alias of `type`, kept for the original API. */
-  tone?: ToastTone;
   /** Milliseconds before it closes by itself. `0` keeps it until dismissed. @default 5000 */
   timeout?: number;
   /** Announce urgently (`high`) or politely (`low`). @default "low" */
@@ -71,7 +69,7 @@ const toneGlyph = {
 } as const;
 
 function managerOptions(options: ToastOptions, fallbackTone: ToastTone = "neutral") {
-  const tone = options.type ?? options.tone ?? fallbackTone;
+  const tone = options.type ?? fallbackTone;
   return {
     title: options.title,
     description: options.description,
@@ -88,7 +86,7 @@ function promiseOptions(value: ToastOptions | string, fallbackTone: ToastTone) {
     return managerOptions({ title: value, type: fallbackTone }, fallbackTone);
   }
   return managerOptions(
-    { ...value, type: value.type ?? value.tone ?? fallbackTone },
+    { ...value, type: value.type ?? fallbackTone },
     fallbackTone,
   );
 }
@@ -169,7 +167,7 @@ export function Toast({ children, ...rest }: ToastProps) {
  * `show`/`add`, `close`, `update` and `promise`. It must be called below `<Toast>`. For messages
  * that must stay on the page, use `Alert`.
  *
- * `type` (or its alias `tone`) renders a status icon for `success`, `info`, `warning`, `danger`
+ * `type` renders a status icon for `success`, `info`, `warning`, `danger`
  * and `loading`. Pass `actionProps` for an inline action, and use `promise` to move one toast
  * through loading, success and error states.
  *

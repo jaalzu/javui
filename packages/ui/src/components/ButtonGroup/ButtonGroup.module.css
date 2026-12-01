@@ -39,7 +39,7 @@
   --g-before-se: 0;
   --g-before-es: initial;
   --g-before-ee: 0;
-  --g-divider: inset var(--border-width-thin) 0 0 0 var(--color-border-default);
+  --g-divider: inset var(--border-width-thin) 0 0 0 var(--group-edge);
   --g-field-flex: 1 1 0%;
   --g-sep-w: var(--border-width-thin);
   --g-sep-h: auto;
@@ -69,7 +69,7 @@
   --g-before-se: initial;
   --g-before-es: 0;
   --g-before-ee: 0;
-  --g-divider: inset 0 var(--border-width-thin) 0 0 var(--color-border-default);
+  --g-divider: inset 0 var(--border-width-thin) 0 0 var(--group-edge);
   --g-field-flex: 0 0 auto;
   --g-sep-w: auto;
   --g-sep-h: var(--border-width-thin);
@@ -141,10 +141,17 @@
 
 /* ---- Edges ---- */
 
-/* Input and Select: a real border instead of the resting ring. */
+/* Every border in the group uses the same edge, including an outline Button. */
+.group > [data-variant="outline"] {
+  border-color: var(--group-edge);
+}
+
+/* Input and Select: a flat fill plus the same real border as a Button.
+   The field gradient edge is replaced so it does not double up under the group border. */
 .group > [data-group-face="input"] > input,
 .group > [data-group-face="select"] > [role="combobox"] {
   border: var(--border-width-thin) solid var(--group-edge);
+  background: var(--field-fill) padding-box;
   box-shadow: none;
 }
 
@@ -232,9 +239,11 @@
 
 /* ---- Separator ---- */
 
+/* Filled buttons hide their border, so the divider sits on the face: it must contrast with it,
+   not with the page. A theme-relative border would vanish on the inverted solid in both themes. */
 .separator {
   flex: 0 0 auto;
-  background: var(--color-border-default);
+  background: var(--color-inverted-divider);
 }
 
 .group > .separator {
@@ -259,8 +268,7 @@
     --g-before-se: 0;
     --g-before-es: initial;
     --g-before-ee: 0;
-    --g-divider: inset var(--border-width-thin) 0 0 0
-      var(--color-border-default);
+    --g-divider: inset var(--border-width-thin) 0 0 0 var(--group-edge);
     --g-field-flex: 1 1 0%;
     --g-sep-w: var(--border-width-thin);
     --g-sep-h: auto;
@@ -283,8 +291,7 @@
     --g-before-se: 0;
     --g-before-es: initial;
     --g-before-ee: 0;
-    --g-divider: inset var(--border-width-thin) 0 0 0
-      var(--color-border-default);
+    --g-divider: inset var(--border-width-thin) 0 0 0 var(--group-edge);
     --g-field-flex: 1 1 0%;
     --g-sep-w: var(--border-width-thin);
     --g-sep-h: auto;

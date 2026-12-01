@@ -98,15 +98,45 @@
   --btn-backdrop: blur(4px);
 }
 
+/* Light theme: a minimal 1px white edge separates the dark primary button from the page. */
+@media (prefers-color-scheme: light) {
+  :global(html:not([data-theme="dark"])) .button[data-variant="primary"] {
+    --btn-ring: 0 0 0 1px var(--color-highlight);
+  }
+}
+
+:global([data-theme="light"]) .button[data-variant="primary"] {
+  --btn-ring: 0 0 0 1px var(--color-highlight);
+}
+
+/*
+ * Outline paints its fill on the element, not on ::before. The pseudo layer is 1px larger and would
+ * cover the border, so the group separators would disappear. The border stays on the element and
+ * the fill is clipped to the padding box.
+ */
 .outline {
-  --btn-bg: var(--color-field);
+  --btn-bg: transparent;
   --btn-fg: var(--color-primary-foreground);
-  --btn-bg-hover: var(--color-component-hover);
+  --btn-bg-hover: transparent;
   border-color: var(--color-border-emphasis);
+  background-color: var(--color-field);
+  background-clip: padding-box;
+  transition:
+    transform var(--motion-duration-fast) var(--motion-easing-out),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.outline:hover:not([data-disabled]),
+.outline[data-force="hover"]:not([data-disabled]),
+.outline[data-popup-open]:not([data-disabled]),
+.outline[aria-expanded="true"]:not([data-disabled]) {
+  background-color: var(--color-component-hover);
 }
 
 .outline.button[data-disabled]:not([data-loading]) {
+  --btn-bg: transparent;
   border-color: var(--color-border-disabled);
+  background-color: var(--color-disabled);
 }
 
 .ghost {

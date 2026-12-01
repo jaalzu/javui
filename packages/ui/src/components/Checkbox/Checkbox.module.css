@@ -25,7 +25,7 @@
     )
     0 0;
   padding: 0;
-  border: var(--border-width-thin) solid var(--color-border-strong);
+  border: var(--border-width-thin) solid var(--color-border-emphasis);
   border-radius: var(--radius-sm);
   background: var(--color-component);
   color: var(--color-on-brand-solid-foreground);

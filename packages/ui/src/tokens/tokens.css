@@ -177,16 +177,20 @@
   --motion-scale-popup: 0.95; /** Starting scale of anchored popups (menu, select, popover). Never scale(0). */
   --motion-scale-tooltip: 0.97; /** Starting scale of tooltips. */
   --motion-scale-modal: 0.96; /** Starting scale of dialogs, which stay centered. */
+  --color-page: #f5f5f5; /** The page itself. Everything sits on it. */
+  --color-card: #fbfbfb; /** Content blocks on the page: cards, panels, table rows. */
   --color-sunken: oklch(0.97913 0 0); /** Recessed areas: code blocks, wells, inset fields. */
+  --color-highlight: #f2f2f2; /** Highlighted panel inside a card: a metric, total or goal that should stand out. A lighter panel than the card, white in light and a lifted gray in dark. Never nest a highlight inside another highlight. */
+  --color-modal: #ffffff; /** Layers above the page: dialog, menu, select list, popover. */
   --color-component: oklch(0 0 0 / 0.05); /** Background of interactive controls at rest: inputs, secondary buttons, toggles. */
-  --color-control: rgba(0, 0, 0, 0); /** Neutral control surface at rest. */
-  --color-field: rgba(0, 0, 0, 0); /** Resting background of text fields (Input, Textarea). Transparent in light, a soft tint in dark. */
+  --color-control: #ffffff; /** Neutral control surface at rest. */
+  --color-control-hover: #f1f1f1; /** Neutral control surface on hover. */
   --color-brand-solid: #6570d4; /** Brand background for key actions and selected states. */
   --color-warning-bright: oklch(0.62 0.16 88); /** Brighter, more saturated warning for a tone that must read as yellow, such as an alert icon, title, border and background. The solid step stays darker for text on a solid fill. */
   --color-overlay: oklch(0 0 0 / 0.4); /** Backdrop behind dialogs. */
   --shadow-inset-ring: inset 0 0 0 1px #00000014; /** A quiet 1px ring drawn inside the edge, so it never grows the box or reads as a heavy border. Use it on badges, chips and selected states. */
   --shadow-default: 0 0 0 1px #0000000f, 0 1px 2px #0000001a; /** A small lift for controls at rest that should feel pressable: slider thumbs, raised buttons, tabs. */
-  --shadow-raised: inset 0 0 0 1px transparent, inset 0 1px #ffffffb3, 0 0 0 1px #00000014; /** Raised look for primary and secondary controls in light: inner hairline, top highlight and outer edge, with no soft drop so the control stays flat. */
+  --shadow-raised: inset 0 0 0 1px transparent, inset 0 1px #ffffff80, 0 0 0 1px #00000014; /** Raised look for primary and secondary controls in light: inner hairline, top highlight and outer edge, with no soft drop so the control stays flat. */
   --shadow-large: 0 0 0 1px #00000014, 0 2px 3px -2px #0000001a, 0 3px 8px -2px #00000014, 0 4px 12px -4px #0000001f; /** Floating panels anchored to a trigger: menus, select lists, popovers, tooltips and toasts. */
   --shadow-extra-large: 0 0 0 .5px #00000014, 0 8px 40px 0px #0000001a, 0 12px 32px -16px #00000040; /** Surfaces that sit above the whole page: dialogs and the search palette. */
   --text-heading-1-weight: var(--font-weight-semibold);
@@ -249,9 +253,10 @@
   --icon-gap-md: var(--space-2); /** Icon-label gap with a 20px icon. */
   --icon-gap-lg: var(--space-2); /** Icon-label gap with a 24px icon. */
   --icon-gap-xl: var(--space-3); /** Icon-label gap with a 32px icon. */
-  --color-page: color-mix(in oklab, var(--primitive-color-white) 84%, var(--primitive-color-neutral-50)); /** The page itself. Everything sits on it. */
-  --color-card: var(--primitive-color-white); /** Content blocks on the page: cards, panels, table rows. */
-  --color-modal: var(--primitive-color-white); /** Layers above the page: dialog, menu, select list, popover. */
+  --color-page-translucent: color-mix(in oklab, var(--color-page) 94%, transparent); /** Page color slightly translucent. Used by sticky headers and floating panels so content shows faintly through. */
+  --color-table-surface: var(--primitive-color-white); /** Surface of Table: white in light and the card color in dark, so the table reads as one content block on the page. */
+  --color-component-on-sunken: var(--color-card); /** Component placed on a sunken area, so it still stands out. */
+  --color-field: var(--primitive-color-white); /** Resting background of text fields (Input, Textarea): white in light, a soft tint in dark. */
   --color-primary-foreground: var(--primitive-color-neutral-950); /** Main text and icons. */
   --color-inverted-solid: var(--primitive-color-neutral-950); /** Primary action background: the main button. */
   --color-on-inverted-foreground: var(--primitive-color-neutral-50); /** Text on inverted solid surfaces. */
@@ -272,23 +277,24 @@
   --color-brand-border-focus: var(--color-brand-solid); /** Focus ring, in the brand color. */
   --shadow-control: var(--shadow-default); /** Shared control elevation. */
   --shadow-field: var(--shadow-default); /** Resting edge of text fields (Input, Textarea). Same as default in light; a brighter ring in dark so the field reads on the page. */
-  --color-page-translucent: color-mix(in oklab, var(--color-page) 94%, transparent); /** Page color slightly translucent. Used by sticky headers and floating panels so content shows faintly through. */
   --color-surface-solid: color-mix(in oklab, var(--color-primary-foreground) 10%, var(--color-card)); /** Solid neutral surface that does not show what is behind it. Used by avatars. */
-  --color-highlight: color-mix(in oklab, var(--color-primary-foreground) 3%, var(--color-card)); /** Highlighted panel inside a card: a metric, total or goal that should stand out. Lighter than the card in dark, soft gray in light. Never nest a highlight inside another highlight. */
   --color-component-hover: color-mix(in oklab, var(--color-primary-foreground) 8%, transparent); /** Component hovered. */
   --color-component-hover-subtle: color-mix(in oklab, var(--color-primary-foreground) 3%, transparent); /** Very subtle component hover for quiet controls. */
   --color-component-hover-faint: color-mix(in oklab, var(--color-primary-foreground) 2%, transparent); /** Barely visible hover for large non-interactive surfaces such as table rows. */
   --color-component-active: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Component pressed. */
-  --color-component-on-sunken: var(--color-card); /** Component placed on a sunken area, so it still stands out. */
+  --color-field-edge-top: color-mix(in oklab, var(--color-primary-foreground) 7%, var(--color-field)); /** Top edge of text fields: a subtle lighter gray that catches the light in light theme. */
+  --color-field-edge-bottom: color-mix(in oklab, var(--color-primary-foreground) 13%, var(--color-field)); /** Bottom edge of text fields: a soft gray that grounds the field in light theme. */
+  --color-field-border-hover: color-mix(in oklab, var(--color-primary-foreground) 16%, transparent); /** Border of a text field on hover: more contrast than the resting edge, while the fill stays put. */
   --color-transparent-hover: color-mix(in oklab, var(--color-primary-foreground) 6%, transparent); /** Ghost control or list item hovered. */
   --color-transparent-active: color-mix(in oklab, var(--color-primary-foreground) 10%, transparent); /** Ghost control pressed, or list item selected or highlighted. */
-  --color-toggle-active: color-mix(in oklab, var(--color-primary-foreground) 8%, transparent); /** Toggle hover and selected face in light theme. */
+  --color-toggle-active: color-mix(in oklab, var(--color-primary-foreground) 14%, transparent); /** Selected and pressed Toggle face in light theme. A clear step above hover so the on state reads without relying on the border. */
   --color-neutral-subtle: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Soft neutral tint behind text or icons. */
   --color-secondary-foreground: color-mix(in oklch, var(--color-primary-foreground) 70%, transparent); /** Supporting text. */
   --color-tertiary-foreground: color-mix(in oklch, var(--color-primary-foreground) 62%, transparent); /** Hints, placeholders, metadata. */
   --color-disabled-foreground: color-mix(in oklab, var(--color-primary-foreground) 62%, transparent); /** Text and icons of disabled controls. */
   --color-inverted-solid-hover: color-mix(in oklab, var(--color-inverted-solid) 82%, var(--color-page)); /** Inverted solid hovered. */
   --color-inverted-solid-active: color-mix(in oklab, var(--color-inverted-solid) 72%, var(--color-page)); /** Inverted solid pressed. */
+  --color-inverted-divider: color-mix(in oklab, var(--color-on-inverted-foreground) 22%, transparent); /** Divider between filled buttons. Contrasts with the inverted solid face in both themes, where a theme-relative border would disappear. */
   --color-positive-solid-hover: color-mix(in oklab, var(--color-positive-solid) 88%, var(--color-primary-foreground)); /** Positive solid hovered. */
   --color-positive-subtle: color-mix(in oklab, var(--color-positive-solid) 12%, transparent); /** Soft positive tint behind text or icons. */
   --color-positive-foreground: var(--color-positive-solid); /** Positive colored text and icons. */
@@ -315,7 +321,6 @@
   --color-disabled: color-mix(in oklab, var(--color-primary-foreground) 6%, transparent); /** Background of disabled controls. */
   --syntax-text: var(--color-primary-foreground); /** Default code text: variables, operators, plain identifiers. */
   --syntax-keyword: var(--color-brand-foreground-soft); /** Language keywords and control flow. Uses the softer brand text so it passes contrast on --color-sunken. */
-  --color-control-hover: var(--color-component-hover-subtle); /** Neutral control surface on hover. */
   --syntax-string: var(--color-positive-foreground); /** Strings and template literals. */
   --syntax-number: color-mix(in oklab, var(--color-warning-foreground) 88%, var(--color-primary-foreground)); /** Numbers, units and constants. */
   --syntax-function: color-mix(in oklab, var(--color-info-foreground) 88%, var(--color-primary-foreground)); /** Function and method names. */
@@ -333,7 +338,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
+      --color-page: #090909; /** The page itself. Everything sits on it. */
+      --color-card: #121212; /** Content blocks on the page: cards, panels, table rows. */
+      --color-highlight: #1a1a1a; /** Highlighted panel inside a card: a metric, total or goal that should stand out. A lighter panel than the card, white in light and a lifted gray in dark. Never nest a highlight inside another highlight. */
+      --color-modal: #1a1b1c; /** Layers above the page: dialog, menu, select list, popover. One clear step above the card, finished with a border and shadow instead of a heavy gray. */
       --color-component: oklch(1 0 0 / 0.102); /** Background of interactive controls at rest: inputs, secondary buttons, toggles. */
+      --color-control: #2a2b2d; /** Neutral control surface at rest. */
+      --color-control-hover: #3b3c3e; /** Neutral control surface on hover. */
+      --color-field: lch(7.32% 0.85 272); /** Resting background of text fields (Input, Textarea): white in light, a soft tint in dark. */
+      --color-field-edge-top: lch(20.032% 1.93 272); /** Top edge of text fields: the lighter end of the gradient border, so the field catches a top light in dark. */
+      --color-field-edge-bottom: lch(12% 1.48 272); /** Bottom edge of text fields: the darker end of the gradient border, fading down in dark. */
+      --color-toggle-active: #3c3d3f; /** Selected and pressed Toggle face in dark theme. A clear step above hover so the on state reads without relying on the border. */
       --color-inverted-solid: #e5e5e6; /** Primary action background: the main button. */
       --color-brand-solid: #6570d4; /** Brand background for key actions and selected states. */
       --color-warning-bright: oklch(0.82 0.15 88); /** Brighter, more saturated warning for a tone that must read as yellow, such as an alert icon, title, border and background. The solid step stays darker for text on a solid fill. */
@@ -345,9 +360,10 @@
       --shadow-raised: inset 0 0 0 1px #ffffff06, inset 0 1px #ffffff08, 0 0 0 1px #0009, 0 4px 4px #0000001a; /** Raised look for primary and secondary controls: inner hairline, top highlight, outer edge and soft drop. */
       --shadow-large: 0 0 0 1px color-mix(in oklab, #ffffff12, #3a3a3a 25%), 0 2px 3px -2px #00000026, 0 3px 8px -2px #0006, 0 4px 12px -4px #00000080; /** Floating panels anchored to a trigger: menus, select lists, popovers, tooltips and toasts. */
       --shadow-extra-large: 0 0 0 .5px #ffffff12 inset, 0 0 0 .5px #0000, 0 8px 40px 0px #0000000d, 0 12px 32px -16px #00000026; /** Surfaces that sit above the whole page: dialogs and the search palette. */
-      --color-page: color-mix(in oklab, var(--primitive-color-neutral-950) 70%, var(--primitive-color-black)); /** The page itself. Everything sits on it. */
+      --color-table-surface: var(--color-card); /** Surface of Table: white in light and the card color in dark, so the table reads as one content block on the page. */
       --color-sunken: color-mix(in oklab, var(--primitive-color-black) 40%, var(--color-page)); /** Recessed areas: code blocks, wells, inset fields. */
-      --color-control-hover: var(--color-component); /** Neutral control surface on hover. */
+      --color-component-on-sunken: var(--color-card); /** Component placed on a sunken area, so it still stands out. */
+      --color-field-border-hover: color-mix(in oklab, var(--primitive-color-white) 24%, transparent); /** Border of a text field on hover: a whiter edge than the resting gradient, while the fill stays put. */
       --color-primary-foreground: color-mix(in oklab, var(--primitive-color-white) 60%, var(--primitive-color-neutral-100)); /** Main text and icons. */
       --color-inverted-solid-hover: color-mix(in oklab, var(--color-inverted-solid) 40%, var(--primitive-color-white)); /** Inverted solid hovered. */
       --color-inverted-solid-active: color-mix(in oklab, var(--color-inverted-solid) 72%, var(--color-page)); /** Inverted solid pressed. */
@@ -358,38 +374,35 @@
       --color-brand-foreground-soft: color-mix(in oklab, var(--color-brand-solid) 60%, var(--color-primary-foreground)); /** Brand text and icons for tinted surfaces, derived from --color-brand-solid. */
       --color-on-brand-solid-foreground: var(--primitive-color-white); /** Text on brand solid. */
       --color-positive-solid: var(--primitive-color-success-400); /** Positive background for strong feedback. */
+      --color-on-positive-solid-foreground: var(--color-page); /** Text on positive solid. */
       --color-warning-solid: var(--primitive-color-warning-400); /** Warning background for strong feedback. */
+      --color-on-warning-solid-foreground: var(--color-page); /** Text on warning solid. */
       --color-info-solid: var(--primitive-color-info-400); /** Info background for strong feedback. */
+      --color-on-info-solid-foreground: var(--color-page); /** Text on info solid. */
       --color-danger-solid: var(--primitive-color-danger-500); /** Danger background for strong feedback. */
       --color-danger-foreground: var(--primitive-color-danger-400); /** Danger colored text and icons. */
       --color-on-danger-solid-foreground: var(--primitive-color-white); /** Text on danger solid. */
       --color-brand-border-default: color-mix(in oklab, var(--color-brand-solid) 40%, transparent); /** Brand border: selected card, active field. */
       --color-brand-border-focus: var(--color-brand-solid); /** Focus ring. */
-      --color-card: color-mix(in oklab, var(--color-primary-foreground) 8%, var(--color-page)); /** Content blocks on the page: cards, panels, table rows. */
-      --color-highlight: color-mix(in oklab, var(--color-primary-foreground) 4%, var(--color-card)); /** Highlighted panel inside a card: a metric, total or goal that should stand out. Lighter than the card in dark, soft gray in light. Never nest a highlight inside another highlight. */
-      --color-modal: color-mix(in oklab, var(--color-primary-foreground) 6%, var(--color-page)); /** Layers above the page: dialog, menu, select list, popover. */
-      --color-component-hover: color-mix(in oklab, var(--color-primary-foreground) 14%, transparent); /** Component hovered. */
-      --color-component-hover-subtle: color-mix(in oklab, var(--color-primary-foreground) 6%, transparent); /** Very subtle component hover for quiet controls. */
+      --color-component-hover: color-mix(in oklab, var(--color-primary-foreground) 18%, transparent); /** Component hovered. One step above the resting component surface. */
+      --color-component-hover-subtle: color-mix(in oklab, var(--color-primary-foreground) 9%, transparent); /** Very subtle component hover for quiet controls. */
       --color-component-hover-faint: color-mix(in oklab, var(--color-primary-foreground) 4%, transparent); /** Barely visible hover for large non-interactive surfaces such as table rows. */
-      --color-component-active: color-mix(in oklab, var(--color-primary-foreground) 18%, transparent); /** Component pressed. */
-      --color-transparent-hover: color-mix(in oklab, var(--color-primary-foreground) 8%, transparent); /** Ghost control or list item hovered. */
-      --color-transparent-active: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Ghost control pressed, or list item selected or highlighted. */
-      --color-toggle-active: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Toggle hover and selected face in dark theme. */
+      --color-component-active: color-mix(in oklab, var(--color-primary-foreground) 22%, transparent); /** Component pressed. Stays a step above component hover. */
+      --color-transparent-hover: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Ghost control or list item hovered. */
+      --color-transparent-active: color-mix(in oklab, var(--color-primary-foreground) 16%, transparent); /** Ghost control pressed, or list item selected or highlighted. Stays above the hover step. */
       --color-secondary-foreground: color-mix(in oklch, var(--color-primary-foreground) 70%, transparent); /** Supporting text. */
       --color-tertiary-foreground: color-mix(in oklch, var(--color-primary-foreground) 54%, transparent); /** Hints, placeholders, metadata. */
       --color-disabled-foreground: color-mix(in oklab, var(--color-primary-foreground) 50%, transparent); /** Text and icons of disabled controls. */
+      --color-inverted-divider: color-mix(in oklab, var(--color-on-inverted-foreground) 22%, transparent); /** Divider between filled buttons. Contrasts with the inverted solid face in both themes, where a theme-relative border would disappear. */
       --color-positive-solid-hover: color-mix(in oklab, var(--color-positive-solid) 88%, var(--color-primary-foreground)); /** Positive solid hovered. */
       --color-positive-subtle: color-mix(in oklab, var(--color-positive-solid) 12%, transparent); /** Soft positive tint behind text or icons. */
       --color-positive-foreground: var(--color-positive-solid); /** Positive colored text and icons. */
-      --color-on-positive-solid-foreground: var(--color-page); /** Text on positive solid. */
       --color-warning-solid-hover: color-mix(in oklab, var(--color-warning-solid) 88%, var(--color-primary-foreground)); /** Warning solid hovered. */
       --color-warning-subtle: color-mix(in oklab, var(--color-warning-solid) 12%, transparent); /** Soft warning tint behind text or icons. */
       --color-warning-foreground: var(--color-warning-solid); /** Warning colored text and icons. */
-      --color-on-warning-solid-foreground: var(--color-page); /** Text on warning solid. */
       --color-info-solid-hover: color-mix(in oklab, var(--color-info-solid) 88%, var(--color-primary-foreground)); /** Info solid hovered. */
       --color-info-subtle: color-mix(in oklab, var(--color-info-solid) 12%, transparent); /** Soft info tint behind text or icons. */
       --color-info-foreground: var(--color-info-solid); /** Info colored text and icons. */
-      --color-on-info-solid-foreground: var(--color-page); /** Text on info solid. */
       --color-danger-solid-hover: color-mix(in oklab, var(--color-danger-solid) 88%, var(--color-primary-foreground)); /** Danger solid hovered. */
       --color-danger-solid-active: color-mix(in oklab, var(--color-danger-solid) 78%, var(--color-primary-foreground)); /** Danger solid pressed. */
       --color-danger-subtle: color-mix(in oklab, var(--color-danger-solid) 12%, transparent); /** Soft danger tint behind text or icons. */
@@ -406,9 +419,6 @@
       --syntax-text: var(--color-primary-foreground); /** Default code text: variables, operators, plain identifiers. */
       --syntax-keyword: var(--color-brand-foreground-soft); /** Language keywords and control flow. Uses the softer brand text so it passes contrast on --color-sunken. */
       --syntax-danger: var(--color-danger-foreground); /** Removed code in a diff. */
-      --color-component-on-sunken: var(--color-card); /** Component placed on a sunken area, so it still stands out. */
-      --color-control: var(--color-component-hover); /** Neutral control surface at rest. */
-      --color-field: var(--color-transparent-hover); /** Resting background of text fields (Input, Textarea). Transparent in light, a soft tint in dark. */
       --color-tab-indicator-border: var(--color-component-hover); /** Border of the sliding indicator in the default Tabs. A step stronger than component hover in light so it reads on white; the same as component hover in dark. */
       --syntax-string: var(--color-positive-foreground); /** Strings and template literals. */
       --syntax-number: color-mix(in oklab, var(--color-warning-foreground) 88%, var(--color-primary-foreground)); /** Numbers, units and constants. */
@@ -422,7 +432,17 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+    --color-page: #090909; /** The page itself. Everything sits on it. */
+    --color-card: #121212; /** Content blocks on the page: cards, panels, table rows. */
+    --color-highlight: #1a1a1a; /** Highlighted panel inside a card: a metric, total or goal that should stand out. A lighter panel than the card, white in light and a lifted gray in dark. Never nest a highlight inside another highlight. */
+    --color-modal: #1a1b1c; /** Layers above the page: dialog, menu, select list, popover. One clear step above the card, finished with a border and shadow instead of a heavy gray. */
     --color-component: oklch(1 0 0 / 0.102); /** Background of interactive controls at rest: inputs, secondary buttons, toggles. */
+    --color-control: #2a2b2d; /** Neutral control surface at rest. */
+    --color-control-hover: #3b3c3e; /** Neutral control surface on hover. */
+    --color-field: lch(7.32% 0.85 272); /** Resting background of text fields (Input, Textarea): white in light, a soft tint in dark. */
+    --color-field-edge-top: lch(20.032% 1.93 272); /** Top edge of text fields: the lighter end of the gradient border, so the field catches a top light in dark. */
+    --color-field-edge-bottom: lch(12% 1.48 272); /** Bottom edge of text fields: the darker end of the gradient border, fading down in dark. */
+    --color-toggle-active: #3c3d3f; /** Selected and pressed Toggle face in dark theme. A clear step above hover so the on state reads without relying on the border. */
     --color-inverted-solid: #e5e5e6; /** Primary action background: the main button. */
     --color-brand-solid: #6570d4; /** Brand background for key actions and selected states. */
     --color-warning-bright: oklch(0.82 0.15 88); /** Brighter, more saturated warning for a tone that must read as yellow, such as an alert icon, title, border and background. The solid step stays darker for text on a solid fill. */
@@ -434,9 +454,10 @@
     --shadow-raised: inset 0 0 0 1px #ffffff06, inset 0 1px #ffffff08, 0 0 0 1px #0009, 0 4px 4px #0000001a; /** Raised look for primary and secondary controls: inner hairline, top highlight, outer edge and soft drop. */
     --shadow-large: 0 0 0 1px color-mix(in oklab, #ffffff12, #3a3a3a 25%), 0 2px 3px -2px #00000026, 0 3px 8px -2px #0006, 0 4px 12px -4px #00000080; /** Floating panels anchored to a trigger: menus, select lists, popovers, tooltips and toasts. */
     --shadow-extra-large: 0 0 0 .5px #ffffff12 inset, 0 0 0 .5px #0000, 0 8px 40px 0px #0000000d, 0 12px 32px -16px #00000026; /** Surfaces that sit above the whole page: dialogs and the search palette. */
-    --color-page: color-mix(in oklab, var(--primitive-color-neutral-950) 70%, var(--primitive-color-black)); /** The page itself. Everything sits on it. */
+    --color-table-surface: var(--color-card); /** Surface of Table: white in light and the card color in dark, so the table reads as one content block on the page. */
     --color-sunken: color-mix(in oklab, var(--primitive-color-black) 40%, var(--color-page)); /** Recessed areas: code blocks, wells, inset fields. */
-    --color-control-hover: var(--color-component); /** Neutral control surface on hover. */
+    --color-component-on-sunken: var(--color-card); /** Component placed on a sunken area, so it still stands out. */
+    --color-field-border-hover: color-mix(in oklab, var(--primitive-color-white) 24%, transparent); /** Border of a text field on hover: a whiter edge than the resting gradient, while the fill stays put. */
     --color-primary-foreground: color-mix(in oklab, var(--primitive-color-white) 60%, var(--primitive-color-neutral-100)); /** Main text and icons. */
     --color-inverted-solid-hover: color-mix(in oklab, var(--color-inverted-solid) 40%, var(--primitive-color-white)); /** Inverted solid hovered. */
     --color-inverted-solid-active: color-mix(in oklab, var(--color-inverted-solid) 72%, var(--color-page)); /** Inverted solid pressed. */
@@ -447,38 +468,35 @@
     --color-brand-foreground-soft: color-mix(in oklab, var(--color-brand-solid) 60%, var(--color-primary-foreground)); /** Brand text and icons for tinted surfaces, derived from --color-brand-solid. */
     --color-on-brand-solid-foreground: var(--primitive-color-white); /** Text on brand solid. */
     --color-positive-solid: var(--primitive-color-success-400); /** Positive background for strong feedback. */
+    --color-on-positive-solid-foreground: var(--color-page); /** Text on positive solid. */
     --color-warning-solid: var(--primitive-color-warning-400); /** Warning background for strong feedback. */
+    --color-on-warning-solid-foreground: var(--color-page); /** Text on warning solid. */
     --color-info-solid: var(--primitive-color-info-400); /** Info background for strong feedback. */
+    --color-on-info-solid-foreground: var(--color-page); /** Text on info solid. */
     --color-danger-solid: var(--primitive-color-danger-500); /** Danger background for strong feedback. */
     --color-danger-foreground: var(--primitive-color-danger-400); /** Danger colored text and icons. */
     --color-on-danger-solid-foreground: var(--primitive-color-white); /** Text on danger solid. */
     --color-brand-border-default: color-mix(in oklab, var(--color-brand-solid) 40%, transparent); /** Brand border: selected card, active field. */
     --color-brand-border-focus: var(--color-brand-solid); /** Focus ring. */
-    --color-card: color-mix(in oklab, var(--color-primary-foreground) 8%, var(--color-page)); /** Content blocks on the page: cards, panels, table rows. */
-    --color-highlight: color-mix(in oklab, var(--color-primary-foreground) 4%, var(--color-card)); /** Highlighted panel inside a card: a metric, total or goal that should stand out. Lighter than the card in dark, soft gray in light. Never nest a highlight inside another highlight. */
-    --color-modal: color-mix(in oklab, var(--color-primary-foreground) 6%, var(--color-page)); /** Layers above the page: dialog, menu, select list, popover. */
-    --color-component-hover: color-mix(in oklab, var(--color-primary-foreground) 14%, transparent); /** Component hovered. */
-    --color-component-hover-subtle: color-mix(in oklab, var(--color-primary-foreground) 6%, transparent); /** Very subtle component hover for quiet controls. */
+    --color-component-hover: color-mix(in oklab, var(--color-primary-foreground) 18%, transparent); /** Component hovered. One step above the resting component surface. */
+    --color-component-hover-subtle: color-mix(in oklab, var(--color-primary-foreground) 9%, transparent); /** Very subtle component hover for quiet controls. */
     --color-component-hover-faint: color-mix(in oklab, var(--color-primary-foreground) 4%, transparent); /** Barely visible hover for large non-interactive surfaces such as table rows. */
-    --color-component-active: color-mix(in oklab, var(--color-primary-foreground) 18%, transparent); /** Component pressed. */
-    --color-transparent-hover: color-mix(in oklab, var(--color-primary-foreground) 8%, transparent); /** Ghost control or list item hovered. */
-    --color-transparent-active: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Ghost control pressed, or list item selected or highlighted. */
-    --color-toggle-active: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Toggle hover and selected face in dark theme. */
+    --color-component-active: color-mix(in oklab, var(--color-primary-foreground) 22%, transparent); /** Component pressed. Stays a step above component hover. */
+    --color-transparent-hover: color-mix(in oklab, var(--color-primary-foreground) 12%, transparent); /** Ghost control or list item hovered. */
+    --color-transparent-active: color-mix(in oklab, var(--color-primary-foreground) 16%, transparent); /** Ghost control pressed, or list item selected or highlighted. Stays above the hover step. */
     --color-secondary-foreground: color-mix(in oklch, var(--color-primary-foreground) 70%, transparent); /** Supporting text. */
     --color-tertiary-foreground: color-mix(in oklch, var(--color-primary-foreground) 54%, transparent); /** Hints, placeholders, metadata. */
     --color-disabled-foreground: color-mix(in oklab, var(--color-primary-foreground) 50%, transparent); /** Text and icons of disabled controls. */
+    --color-inverted-divider: color-mix(in oklab, var(--color-on-inverted-foreground) 22%, transparent); /** Divider between filled buttons. Contrasts with the inverted solid face in both themes, where a theme-relative border would disappear. */
     --color-positive-solid-hover: color-mix(in oklab, var(--color-positive-solid) 88%, var(--color-primary-foreground)); /** Positive solid hovered. */
     --color-positive-subtle: color-mix(in oklab, var(--color-positive-solid) 12%, transparent); /** Soft positive tint behind text or icons. */
     --color-positive-foreground: var(--color-positive-solid); /** Positive colored text and icons. */
-    --color-on-positive-solid-foreground: var(--color-page); /** Text on positive solid. */
     --color-warning-solid-hover: color-mix(in oklab, var(--color-warning-solid) 88%, var(--color-primary-foreground)); /** Warning solid hovered. */
     --color-warning-subtle: color-mix(in oklab, var(--color-warning-solid) 12%, transparent); /** Soft warning tint behind text or icons. */
     --color-warning-foreground: var(--color-warning-solid); /** Warning colored text and icons. */
-    --color-on-warning-solid-foreground: var(--color-page); /** Text on warning solid. */
     --color-info-solid-hover: color-mix(in oklab, var(--color-info-solid) 88%, var(--color-primary-foreground)); /** Info solid hovered. */
     --color-info-subtle: color-mix(in oklab, var(--color-info-solid) 12%, transparent); /** Soft info tint behind text or icons. */
     --color-info-foreground: var(--color-info-solid); /** Info colored text and icons. */
-    --color-on-info-solid-foreground: var(--color-page); /** Text on info solid. */
     --color-danger-solid-hover: color-mix(in oklab, var(--color-danger-solid) 88%, var(--color-primary-foreground)); /** Danger solid hovered. */
     --color-danger-solid-active: color-mix(in oklab, var(--color-danger-solid) 78%, var(--color-primary-foreground)); /** Danger solid pressed. */
     --color-danger-subtle: color-mix(in oklab, var(--color-danger-solid) 12%, transparent); /** Soft danger tint behind text or icons. */
@@ -495,9 +513,6 @@
     --syntax-text: var(--color-primary-foreground); /** Default code text: variables, operators, plain identifiers. */
     --syntax-keyword: var(--color-brand-foreground-soft); /** Language keywords and control flow. Uses the softer brand text so it passes contrast on --color-sunken. */
     --syntax-danger: var(--color-danger-foreground); /** Removed code in a diff. */
-    --color-component-on-sunken: var(--color-card); /** Component placed on a sunken area, so it still stands out. */
-    --color-control: var(--color-component-hover); /** Neutral control surface at rest. */
-    --color-field: var(--color-transparent-hover); /** Resting background of text fields (Input, Textarea). Transparent in light, a soft tint in dark. */
     --color-tab-indicator-border: var(--color-component-hover); /** Border of the sliding indicator in the default Tabs. A step stronger than component hover in light so it reads on white; the same as component hover in dark. */
     --syntax-string: var(--color-positive-foreground); /** Strings and template literals. */
     --syntax-number: color-mix(in oklab, var(--color-warning-foreground) 88%, var(--color-primary-foreground)); /** Numbers, units and constants. */

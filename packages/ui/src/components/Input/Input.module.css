@@ -39,10 +39,15 @@
   box-shadow: none;
 }
 
+/* Ghost has no edge, so hover must not paint one. */
+.wrapper[data-variant="ghost"] .input {
+  --field-border-hover: transparent;
+}
+
 .wrapper[data-variant="inline"] .input {
   border: var(--border-width-thin) solid var(--color-border-default);
-  background: var(--color-field);
-  box-shadow: var(--shadow-field);
+  background: transparent;
+  box-shadow: none;
 }
 
 .wrapper[data-variant="ghost"]

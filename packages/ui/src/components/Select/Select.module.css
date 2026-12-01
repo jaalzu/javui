@@ -31,11 +31,6 @@
   flex: 1 1 auto;
 }
 
-.trigger:hover:not([data-disabled]):not([data-readonly]):not([data-loading]),
-.trigger[data-force="hover"]:not([data-disabled]):not([data-readonly]):not([data-loading]) {
-  background: var(--field-hover-background);
-}
-
 .trigger[data-popup-open] {
   outline: var(--focus-ring-width) solid var(--color-brand-border-focus);
   outline-offset: var(--focus-ring-offset);
@@ -45,6 +40,7 @@
 .trigger[data-variant="ghost"] {
   background: transparent;
   box-shadow: none;
+  --field-border-hover: transparent;
 }
 
 .trigger[data-variant="ghost"]:hover:not([data-disabled]):not([data-readonly]):not([data-loading]),
@@ -190,17 +186,14 @@
   user-select: none;
 }
 
-.item[data-highlighted] {
+/* Selected and keyboard highlight share the stronger face; hover stays one step lighter. */
+.item[data-highlighted],
+.item[data-selected],
+.item[data-force="selected"] {
   background: var(--color-transparent-active);
 }
 
-/* Selected reads lighter than the keyboard highlight, especially in light mode. */
-.item[data-selected],
-.item[data-force="selected"] {
-  background: var(--color-transparent-hover);
-}
-
-.item:hover:not([data-disabled]) {
+.item:hover:not([data-disabled]):not([data-selected]) {
   background: var(--color-transparent-hover);
 }
 
@@ -261,9 +254,8 @@
 /* `composes` must stay outside `@layer ui`: Turbopack rejects nested composes. */
 
 .trigger {
-  composes: control from "../../styles/control.module.css";
-  composes: touchTarget from "../../styles/touchTarget.module.css";
   composes: surface from "../../styles/field-surface.module.css";
+  composes: touchTarget from "../../styles/touchTarget.module.css";
 }
 
 .xs {

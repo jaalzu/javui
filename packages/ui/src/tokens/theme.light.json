@@ -2,7 +2,7 @@
   "color": {
     "$description": "Semantic color tokens, light theme. Same keys as the dark theme. Components use only these.",
     "page": {
-      "$value": "color-mix(in oklab, {primitive.color.white} 84%, {primitive.color.neutral.50})",
+      "$value": "#f5f5f5",
       "$type": "color",
       "$description": "The page itself. Everything sits on it."
     },
@@ -12,9 +12,14 @@
       "$description": "Page color slightly translucent. Used by sticky headers and floating panels so content shows faintly through."
     },
     "card": {
-      "$value": "{primitive.color.white}",
+      "$value": "#fbfbfb",
       "$type": "color",
       "$description": "Content blocks on the page: cards, panels, table rows."
+    },
+    "table-surface": {
+      "$value": "{primitive.color.white}",
+      "$type": "color",
+      "$description": "Surface of Table: white in light and the card color in dark, so the table reads as one content block on the page."
     },
     "sunken": {
       "$value": "oklch(0.97913 0 0)",
@@ -27,12 +32,12 @@
       "$description": "Solid neutral surface that does not show what is behind it. Used by avatars."
     },
     "highlight": {
-      "$value": "color-mix(in oklab, {color.primary-foreground} 3%, {color.card})",
+      "$value": "#f2f2f2",
       "$type": "color",
-      "$description": "Highlighted panel inside a card: a metric, total or goal that should stand out. Lighter than the card in dark, soft gray in light. Never nest a highlight inside another highlight."
+      "$description": "Highlighted panel inside a card: a metric, total or goal that should stand out. A lighter panel than the card, white in light and a lifted gray in dark. Never nest a highlight inside another highlight."
     },
     "modal": {
-      "$value": "{primitive.color.white}",
+      "$value": "#ffffff",
       "$type": "color",
       "$description": "Layers above the page: dialog, menu, select list, popover."
     },
@@ -67,19 +72,34 @@
       "$description": "Component placed on a sunken area, so it still stands out."
     },
     "control": {
-      "$value": "transparent",
+      "$value": "#ffffff",
       "$type": "color",
       "$description": "Neutral control surface at rest."
     },
     "control-hover": {
-      "$value": "{color.component-hover-subtle}",
+      "$value": "#f1f1f1",
       "$type": "color",
       "$description": "Neutral control surface on hover."
     },
     "field": {
-      "$value": "transparent",
+      "$value": "{primitive.color.white}",
       "$type": "color",
-      "$description": "Resting background of text fields (Input, Textarea). Transparent in light, a soft tint in dark."
+      "$description": "Resting background of text fields (Input, Textarea): white in light, a soft tint in dark."
+    },
+    "field-edge-top": {
+      "$value": "color-mix(in oklab, {color.primary-foreground} 7%, {color.field})",
+      "$type": "color",
+      "$description": "Top edge of text fields: a subtle lighter gray that catches the light in light theme."
+    },
+    "field-edge-bottom": {
+      "$value": "color-mix(in oklab, {color.primary-foreground} 13%, {color.field})",
+      "$type": "color",
+      "$description": "Bottom edge of text fields: a soft gray that grounds the field in light theme."
+    },
+    "field-border-hover": {
+      "$value": "color-mix(in oklab, {color.primary-foreground} 16%, transparent)",
+      "$type": "color",
+      "$description": "Border of a text field on hover: more contrast than the resting edge, while the fill stays put."
     },
     "transparent-hover": {
       "$value": "color-mix(in oklab, {color.primary-foreground} 6%, transparent)",
@@ -92,9 +112,9 @@
       "$description": "Ghost control pressed, or list item selected or highlighted."
     },
     "toggle-active": {
-      "$value": "color-mix(in oklab, {color.primary-foreground} 8%, transparent)",
+      "$value": "color-mix(in oklab, {color.primary-foreground} 14%, transparent)",
       "$type": "color",
-      "$description": "Toggle hover and selected face in light theme."
+      "$description": "Selected and pressed Toggle face in light theme. A clear step above hover so the on state reads without relying on the border."
     },
     "neutral-subtle": {
       "$value": "color-mix(in oklab, {color.primary-foreground} 12%, transparent)",
@@ -140,6 +160,11 @@
       "$value": "{primitive.color.neutral.50}",
       "$type": "color",
       "$description": "Text on inverted solid surfaces."
+    },
+    "inverted-divider": {
+      "$value": "color-mix(in oklab, {color.on-inverted-foreground} 22%, transparent)",
+      "$type": "color",
+      "$description": "Divider between filled buttons. Contrasts with the inverted solid face in both themes, where a theme-relative border would disappear."
     },
     "brand-solid": {
       "$value": "#6570d4",
@@ -428,7 +453,7 @@
       "$description": "Resting edge of text fields (Input, Textarea). Same as default in light; a brighter ring in dark so the field reads on the page."
     },
     "raised": {
-      "$value": "inset 0 0 0 1px transparent, inset 0 1px #ffffffb3, 0 0 0 1px #00000014",
+      "$value": "inset 0 0 0 1px transparent, inset 0 1px #ffffff80, 0 0 0 1px #00000014",
       "$type": "shadow",
       "$description": "Raised look for primary and secondary controls in light: inner hairline, top highlight and outer edge, with no soft drop so the control stays flat."
     },

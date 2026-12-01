@@ -24,7 +24,7 @@
   height: var(--switch-height);
   margin: 0;
   padding: calc(var(--space-1) / 2);
-  border: 0;
+  border: var(--border-width-thin) solid var(--color-border-emphasis);
   border-radius: var(--radius-full);
   background: var(--color-component-hover);
   cursor: pointer;
@@ -65,6 +65,7 @@
 }
 
 .track[data-checked] {
+  border-color: var(--color-brand-solid);
   background: var(--color-brand-solid);
 }
 
@@ -74,11 +75,13 @@
 .track[data-checked][data-force="hover"]:not([data-disabled]):not(
     [data-readonly]
   ):not([data-loading]) {
+  border-color: var(--color-brand-solid-hover);
   background: var(--color-brand-solid-hover);
 }
 
 .track[data-readonly]:not([data-checked]),
 .track[data-loading]:not([data-checked]) {
+  border-color: var(--color-border-default);
   background: var(--color-sunken);
 }
 
@@ -91,6 +94,7 @@
 }
 
 .track[data-disabled] {
+  border-color: var(--color-border-disabled);
   background: var(--color-component-hover);
   cursor: not-allowed;
 }
@@ -104,6 +108,7 @@
 }
 
 .track[data-invalid] {
+  border-color: var(--color-danger-border-default);
   box-shadow: 0 0 0 var(--border-width-thick) var(--color-danger-solid);
 }
 

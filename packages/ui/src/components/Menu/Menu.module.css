@@ -21,7 +21,7 @@
   padding: calc(var(--space-2) - (var(--border-width-thin) * 3));
   border: 0;
   border-radius: var(--radius-outer);
-  background: var(--color-card);
+  background: var(--color-modal);
   color: var(--color-primary-foreground);
   box-shadow: var(--shadow-large);
   transform-origin: var(--transform-origin);
@@ -133,14 +133,16 @@
   color: var(--color-danger-solid);
 }
 
+/* Selected and keyboard highlight share the stronger face; hover stays one step lighter. */
 .item[data-highlighted],
+.item[data-selected],
 .item[data-force="selected"] {
   background: var(--color-transparent-active);
 }
 
-.item:hover:not([data-disabled]),
-.item[data-force="hover"]:not([data-disabled]) {
-  background: var(--color-transparent-active);
+.item:hover:not([data-disabled]):not([data-selected]),
+.item[data-force="hover"]:not([data-disabled]):not([data-selected]) {
+  background: var(--color-transparent-hover);
 }
 
 .item:focus-visible,

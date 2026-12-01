@@ -18,7 +18,7 @@ Theme values are generated from `src/tokens/theme.light.json` and `theme.dark.js
 
 The package ships no font files and no `@font-face` rules. The font families are plain variables that name the fonts first and fall back to the system stack:
 
-- `--font-family-sans`: `'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`
+- `--font-family-sans`: `'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`
 - `--font-family-emphasis`: `'Source Serif 4', ui-serif, Georgia, 'Times New Roman', serif`
 - `--font-family-mono`: `'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
 

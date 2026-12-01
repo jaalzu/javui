@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import {
   Heading
 } from "@javui/ui";
-import { CaretDownIcon } from "@/icons";
-import { CodeBlock } from "@javui/ui/server";
+import { ExampleCode } from "./ExampleCode";
 import type { Example, Hero, StageHeight } from "@/docs/example";
 import manifest from "../../../public/agent/manifest.json";
 import shell from "@/app/_shell/shell.module.css";
@@ -55,13 +54,9 @@ export function ExampleFrame({ name, children, code, full = false, fixed = false
     <div className={styles.example} data-doc-example>
       <div className={`${styles.exampleStage} ${full ? styles.exampleStageFull : ""} ${fixed ? styles.exampleStageFixed : ""} ${center ? styles.exampleStageCentered : ""} ${constrained ? styles.exampleStageConstrained : ""} ${sizeClass}`} data-surface={cardSurfaceExamples.has(name) ? "card" : undefined}>{children}</div>
       {code && (
-        <details className={styles.exampleCode}>
-          <summary>
-            <CaretDownIcon size="sm" className={styles.chev} />
-            View code
-          </summary>
-          <CodeBlock language="tsx" label="Code" code={codeWithImport(name, code)} minimal lineNumbers />
-        </details>
+        <div className={styles.exampleCode}>
+          <ExampleCode code={codeWithImport(name, code)} />
+        </div>
       )}
     </div>
   );

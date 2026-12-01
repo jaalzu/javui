@@ -188,12 +188,11 @@
 
 /* Selected and keyboard highlight share the stronger face; hover stays one step lighter. */
 .item[data-highlighted],
-.item[data-selected],
 .item[data-force="selected"] {
   background: var(--color-transparent-active);
 }
 
-.item:hover:not([data-disabled]):not([data-selected]) {
+.item:hover:not([data-disabled]) {
   background: var(--color-transparent-hover);
 }
 
@@ -228,8 +227,7 @@
   --icon-size: var(--size-icon-sm);
 }
 
-.popup[data-size="xs"] .itemIndicator,
-.popup[data-size="sm"] .itemIndicator {
+.popup[data-size="xs"] .itemIndicator {
   --icon-size: var(--size-icon-xs);
 }
 

@@ -39,7 +39,7 @@
 }
 
 .group[data-variant="ghost"]:hover:not([data-disabled], [data-readonly], [data-loading]) {
-  background: var(--color-transparent-hover);
+  background: transparent;
 }
 
 /* outline variant: transparent background with border */
@@ -47,10 +47,6 @@
   background: transparent;
   box-shadow: none;
   border: var(--border-width-thin) solid var(--color-border-default);
-}
-
-.group[data-variant="outline"]:hover:not([data-disabled], [data-readonly], [data-loading]) {
-  background: transparent;
 }
 
 /* ---------- Sizes ---------- */

@@ -19,6 +19,7 @@
   --color-control: var(--color-control);
   --color-control-hover: var(--color-control-hover);
   --color-brand-solid: var(--color-brand-solid);
+  --color-warning-solid: var(--color-warning-solid);
   --color-warning-bright: var(--color-warning-bright);
   --color-overlay: var(--color-overlay);
   --color-page-translucent: var(--color-page-translucent);
@@ -35,7 +36,9 @@
   --color-on-brand-solid-foreground: var(--color-on-brand-solid-foreground);
   --color-positive-solid: var(--color-positive-solid);
   --color-on-positive-solid-foreground: var(--color-on-positive-solid-foreground);
-  --color-warning-solid: var(--color-warning-solid);
+  --color-warning-solid-hover: var(--color-warning-solid-hover);
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-warning-foreground: var(--color-warning-foreground);
   --color-on-warning-solid-foreground: var(--color-on-warning-solid-foreground);
   --color-info-solid: var(--color-info-solid);
   --color-on-info-solid-foreground: var(--color-on-info-solid-foreground);
@@ -43,6 +46,7 @@
   --color-on-danger-solid-foreground: var(--color-on-danger-solid-foreground);
   --color-brand-border-default: var(--color-brand-border-default);
   --color-brand-border-focus: var(--color-brand-border-focus);
+  --color-warning-border-default: var(--color-warning-border-default);
   --color-surface-solid: var(--color-surface-solid);
   --color-component-hover: var(--color-component-hover);
   --color-component-hover-subtle: var(--color-component-hover-subtle);
@@ -64,9 +68,6 @@
   --color-positive-solid-hover: var(--color-positive-solid-hover);
   --color-positive-subtle: var(--color-positive-subtle);
   --color-positive-foreground: var(--color-positive-foreground);
-  --color-warning-solid-hover: var(--color-warning-solid-hover);
-  --color-warning-subtle: var(--color-warning-subtle);
-  --color-warning-foreground: var(--color-warning-foreground);
   --color-info-solid-hover: var(--color-info-solid-hover);
   --color-info-subtle: var(--color-info-subtle);
   --color-info-foreground: var(--color-info-foreground);
@@ -81,7 +82,6 @@
   --color-border-disabled: var(--color-border-disabled);
   --color-tab-indicator-border: var(--color-tab-indicator-border);
   --color-positive-border-default: var(--color-positive-border-default);
-  --color-warning-border-default: var(--color-warning-border-default);
   --color-info-border-default: var(--color-info-border-default);
   --color-danger-border-default: var(--color-danger-border-default);
   --color-disabled: var(--color-disabled);

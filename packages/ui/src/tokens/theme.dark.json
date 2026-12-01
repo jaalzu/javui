@@ -87,7 +87,7 @@
       "$description": "Bottom edge of text fields: the darker end of the gradient border, fading down in dark."
     },
     "field-border-hover": {
-      "$value": "color-mix(in oklab, {primitive.color.white} 24%, transparent)",
+      "$value": "color-mix(in oklab, {primitive.color.white} 20%, transparent)",
       "$type": "color",
       "$description": "Border of a text field on hover: a whiter edge than the resting gradient, while the fill stays put."
     },

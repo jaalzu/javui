@@ -3,7 +3,8 @@
 import {
   useEffect,
   useRef,
-  useState } from "react";
+  useState,
+} from "react";
 import {
   Button,
   ButtonGroup,
@@ -13,6 +14,7 @@ import {
 } from "@javui/ui";
 import { CaretDownIcon, CheckIcon, CopyIcon, FileTextIcon } from "@/icons";
 import shell from "../../_shell/shell.module.css";
+import styles from "./DocPage.module.css";
 import { articleToMarkdown } from "./articleToMarkdown";
 
 type CopyFormat = "text" | "markdown";
@@ -57,7 +59,11 @@ export function CopyPage() {
 
   return (
     <>
-      <ButtonGroup size="sm" aria-label="Copy page">
+      <ButtonGroup
+        size="sm"
+        aria-label="Copy page"
+        className={styles.copyPageGroup}
+      >
         <Button
           variant="secondary"
           startIcon={copied === "text" ? <CheckIcon /> : <CopyIcon />}

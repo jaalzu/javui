@@ -37,7 +37,7 @@ const families: {
   rows: { text: string; token: string; weight: number }[];
 }[] = [
   {
-    name: "DM Sans",
+    name: "Inter",
     note: "Headings, body, labels and controls.",
     style: { fontFamily: "var(--font-family-sans)" },
     rows: [

@@ -103,10 +103,18 @@
   :global(html:not([data-theme="dark"])) .button[data-variant="primary"] {
     --btn-ring: 0 0 0 1px var(--color-highlight);
   }
+
+  :global(html:not([data-theme="dark"])) .button[data-variant="secondary"] {
+    --btn-ring: 0 0 0 1px var(--color-border-default);
+  }
 }
 
 :global([data-theme="light"]) .button[data-variant="primary"] {
   --btn-ring: 0 0 0 1px var(--color-highlight);
+}
+
+:global([data-theme="light"]) .button[data-variant="secondary"] {
+  --btn-ring: 0 0 0 1px var(--color-border-default);
 }
 
 /*

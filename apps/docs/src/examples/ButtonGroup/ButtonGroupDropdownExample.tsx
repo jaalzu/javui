@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { Button, ButtonGroup, Menu } from "@javui/ui";
 import { CaretDownIcon, CheckIcon, CopyIcon, StarIcon, TrashIcon } from "@/icons";
 
@@ -16,6 +17,7 @@ export function ButtonGroupDropdownExample() {
             variant="outline"
             aria-label="More follow options"
             startIcon={<CaretDownIcon />}
+            style={{ "--btn-icon": "var(--size-icon-sm)" } as CSSProperties}
           />
         }
         items={[

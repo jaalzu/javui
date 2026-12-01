@@ -10,7 +10,7 @@ import {
   InputGroupInput,
   InputGroupText,
   Select,
-  Stack
+  Stack,
 } from "@javui/ui";
 import { InfoIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
@@ -141,7 +141,7 @@ export const examples: Example[] = [
     "Button group",
     `<Field label="Search">
   <Stack direction="row" gap="3" align="center" className="searchRow" style={{ gap: "calc(var(--space-3) - var(--space-1) / 4)" }}>
-    <Input type="search" placeholder="Search projects" size="md" />
+    <Input type="search" size="md" />
     <Button className={styles.searchButton} size="md" variant="primary">Search</Button>
   </Stack>
 </Field>`,
@@ -151,11 +151,11 @@ export const examples: Example[] = [
         gap="3"
         align="center"
         className={`${styles.searchRow} searchRow`}
-        style={{ gap: "calc(var(--space-3) - var(--space-1) / 4)" }}
+        style={{ gap: "calc(var(--space-2) - var(--space-1) / 4)" }}
       >
-        <Input type="search" placeholder="Search projects" size="md" />
+        <Input type="search" size="md" />
         <Button className={styles.searchButton} size="md" variant="primary">
-          Search
+          Go
         </Button>
       </Stack>
     </Field>,

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 // The library ships no @font-face: this app loads its own fonts, matching the
-// families the tokens reference (DM Sans, Source Serif 4, Commit Mono).
-import "@fontsource-variable/dm-sans/opsz.css";
+// families the tokens reference (Inter, Source Serif 4, Commit Mono).
+import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource/commit-mono/400.css";
 import { Providers } from "./providers";

@@ -2,9 +2,9 @@
 
 .blocks {
   display: grid;
-  grid-template-columns: minmax(10rem, 17rem) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(14rem, 21rem) repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: var(--space-3);
+  gap: var(--space-4);
   width: 100%;
 }
 .col {
@@ -13,8 +13,56 @@
   gap: var(--space-4);
   min-width: 0;
 }
+
 .block {
   min-width: 0;
+}
+
+.repositoryBlock {
+  grid-column: span 2;
+}
+
+.lowerRow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.authRow {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.lowerRow .repositoryBlock {
+  grid-column: auto;
+}
+
+.dataRow {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.6fr);
+}
+
+.mergeButton {
+  --btn-bg: var(--color-positive-solid);
+  --btn-fg: var(--color-on-positive-solid-foreground);
+  --btn-bg-hover: var(--color-positive-solid-hover);
+  --btn-ring: none;
+}
+
+.activityBlock {
+  grid-column: span 2;
+}
+
+.activityRow {
+  display: grid;
+  grid-template-columns: var(--size-icon-sm) 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.activityRow > :global(svg) {
+  color: var(--color-positive-foreground);
 }
 
 .highlight {
@@ -33,10 +81,39 @@
   .blocks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .authRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .authRow .repositoryBlock {
+    grid-column: 1 / -1;
+  }
+
+  .dataRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dataRow .automationGrid {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 48rem) {
   .blocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lowerRow {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .authRow .repositoryBlock {
+    grid-column: auto;
+  }
+
+  .automationGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -106,37 +183,231 @@
   margin-inline: auto;
 }
 
+.signInLogo {
+  display: flex;
+  justify-content: center;
+  padding-top: calc(var(--space-4) / 2 - var(--space-1));
+}
+
+.signInLogo :global(img) {
+  width: var(--size-icon-xl);
+  height: var(--size-icon-xl);
+}
+
+.signInTitle {
+  width: 100%;
+  text-align: center;
+}
+
+.blockHead:has(.signInTitle) {
+  justify-content: center;
+}
+
+.signInButton {
+  width: 100%;
+}
+
+.signInSignup {
+  display: block;
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
 .buttonRow {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-/* Keeps the demo slider narrow so it reads as one more control, not a full-width one. */
-.shortSlider {
-  max-width: 12rem;
-}
-
-/* Icon buttons like the header's, one step smaller: 28px box with a 14px glyph. */
-.iconButtons {
-  display: flex;
-  flex-wrap: wrap;
+.controlExamples {
+  display: grid;
+  justify-items: start;
   gap: var(--space-2);
 }
-.iconButton {
-  width: var(--size-control-sm);
-  padding-inline: 0;
-  border-color: var(--color-border-strong);
-  border-radius: var(--radius-full);
-  --btn-bg-hover: var(--color-border-strong);
+
+.controlBottomRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--space-3);
 }
-/* The fill stays inside the border box, so the 1px ring is not painted twice. */
-.iconButton.iconButton::before {
-  inset: 0;
+
+.controlActionRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
 }
-/* The slot inherits the control's glyph size; 14px is the 16px small icon minus 2px. */
-.iconButton > span {
-  --icon-size: calc(var(--size-icon-sm) - 2px);
+
+.controlCheckbox {
+  margin-block-start: 0;
+  transform: none;
+}
+
+.controlBreadcrumb {
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.controlBreadcrumb :global(button) {
+  background: transparent;
+}
+
+.controlBreadcrumb :global(button:hover) {
+  background: transparent;
+  color: var(--color-primary-foreground);
+}
+
+.controlPair {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.controlRadio :global(label) {
+  align-items: center;
+  gap: 0;
+  min-height: auto;
+}
+
+.controlRadio :global(label) + :global(label) {
+  margin-inline-start: var(--space-1);
+}
+
+.controlRadio :global(button) {
+  margin-block-start: 0;
+}
+
+.controlRadio {
+  margin: 0;
+  align-self: center;
+  transform: translateY(calc(var(--border-width-thin) * -5));
+}
+
+.controlRadio > div {
+  column-gap: var(--space-1);
+  width: max-content;
+}
+
+.controlActionRow > :last-child {
+  margin-inline-start: auto;
+}
+
+/* Keeps the demo slider narrow so it reads as one more control, not a full-width one. */
+.controlSelect {
+  width: 8rem;
+  margin-inline-start: auto;
+  --popup-item-icon: var(--size-icon-md);
+}
+
+.claimableBlock {
+  min-height: calc(var(--space-16) * 3);
+}
+
+.repoShell {
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-table-surface);
+}
+
+.repoHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+  background: var(--color-sunken);
+}
+
+.repoIdentity,
+.repoNameRow,
+.repoActions,
+.repoFile {
+  display: flex;
+  align-items: center;
+}
+
+.repoIdentity,
+.repoNameRow {
+  gap: var(--space-2);
+}
+
+.repoTitle {
+  min-width: 0;
+}
+
+.repoNameRow {
+  min-width: 0;
+}
+
+.repoNameRow > :global(.text) {
+  white-space: nowrap;
+}
+
+.repoCheckIcon {
+  flex: 0 0 auto;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-positive-foreground);
+}
+
+.repoCommit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-tertiary-foreground);
+}
+
+.repoCommitMeta {
+  gap: var(--space-1);
+}
+
+.repoCommitDot {
+  align-self: center;
+  position: relative;
+  inset-block-start: calc(-1 * var(--border-width-thin));
+}
+
+.repoCommitCount {
+  gap: calc(var(--space-1) - var(--border-width-thin));
+  color: var(--color-primary-foreground);
+}
+
+.repoCommit > :global(svg) {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.repoActions {
+  flex: 0 0 auto;
+  gap: var(--space-3);
+}
+
+.repoTable {
+  border: 0;
+  border-radius: 0;
+}
+
+.repoFile {
+  gap: var(--space-2);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.shortSlider :global(label) {
+  display: none;
+}
+
+/* Window-style controls: no background or border, just the glyphs next to the title. */
+.windowControls {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  /* Pull the glyphs into the card corner, keeping a small inset from the edge. */
+  margin-block-start: calc(var(--space-1) - var(--block-pad));
+  margin-inline-end: calc(var(--space-1) - var(--block-pad));
 }
 
 /* ---------- Goals, amounts, big numbers ---------- */
@@ -160,7 +431,7 @@
 .goalTotal {
   font-family: var(--text-heading-5-family);
   font-size: var(--text-heading-4-size);
-  font-weight: var(--text-heading-5-weight);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--text-heading-5-line);
   letter-spacing: var(--text-heading-5-tracking);
   color: var(--color-primary-foreground);
@@ -173,6 +444,21 @@
 
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.goalTrack {
+  width: 100%;
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-component);
+}
+
+.goalFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-brand-solid);
 }
 .amount {
   font-variant-numeric: tabular-nums;
@@ -188,7 +474,15 @@
   font-size: var(--font-size-14);
   opacity: 0.7;
 }
+
+.badgeDot {
+  width: calc(var(--size-icon-xs) / 2 + var(--border-width-thin));
+  height: calc(var(--size-icon-xs) / 2 + var(--border-width-thin));
+  border-radius: var(--radius-full);
+  background: var(--color-warning-bright);
+}
 .caption {
+  font-family: var(--text-code-family);
   letter-spacing: -0.1;
   font-size: var(--font-size-13);
 
@@ -215,14 +509,14 @@
 .bars {
   display: flex;
   align-items: stretch;
-  gap: var(--space-2);
-  height: 12rem;
+  gap: var(--space-3);
+  height: 13rem;
 }
 .barCol {
   flex: 1;
   min-width: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   justify-items: center;
 }
 .barValue,
@@ -288,8 +582,32 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) 0;
+  padding: var(--space-4) 0;
   border-bottom: var(--border-width-thin) solid var(--color-border-default);
+}
+
+.miniChart {
+  display: inline-flex;
+  align-items: end;
+  justify-content: end;
+  gap: var(--space-1);
+  width: 4.5rem;
+  height: var(--space-10);
+  padding-block: var(--space-1);
+}
+
+.miniChart > span {
+  display: block;
+  flex: 1 1 0;
+  min-height: var(--border-width-thick);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--color-tertiary-foreground);
+  opacity: 0.6;
+}
+
+.searchIcon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
 }
 .holding:last-child {
   border-bottom: 0;
@@ -308,15 +626,181 @@
 }
 .usageActions {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 .limits {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  row-gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.modelsTitle {
+  grid-column: 1 / -1;
+  font-weight: var(--font-weight-medium);
+}
+
+.automationGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.automationCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-height: 7.25rem;
+  padding: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  color: var(--color-primary-foreground);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.automationCard:hover {
+  background: var(--color-component-hover);
+  box-shadow: var(--shadow-default);
+}
+
+.automationCard:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-brand-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.automationIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-brand-foreground);
+}
+
+.automationIcon > :global(svg) {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.automationBadge {
+  margin-inline-start: auto;
+  padding-inline: calc(var(--space-2) - var(--border-width-thin));
+}
+
+.automationCard:nth-child(1) .automationIcon {
+  color: var(--color-warning-foreground);
+}
+
+.automationCard:nth-child(2) .automationIcon {
+  color: var(--color-info-foreground);
+}
+
+.automationCard:nth-child(3) .automationIcon {
+  color: var(--color-brand-foreground);
+}
+
+.automationCard:nth-child(4) .automationIcon {
+  color: var(--color-positive-foreground);
+}
+
+.automationTitle {
+  margin-top: var(--space-2);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  font-weight: var(--font-weight-medium);
+}
+
+.automationDescription {
+  color: var(--color-secondary-foreground);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-line);
+}
+
+.automationMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  color: var(--color-secondary-foreground);
+  font-size: var(--text-caption-size);
+}
+
+.automationMeta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.automationMeta svg {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+.model {
+  display: grid;
+  grid-template-columns: var(--size-icon-sm) 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-block-end: var(--space-2);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+}
+
+.modelIcon {
+  display: inline-flex;
+  color: var(--color-secondary-foreground);
+}
+
+.modelLogo,
+.modelLogoSingle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.modelLogo img {
+  width: 100%;
+  height: 100%;
+}
+
+.modelLogo img + img {
+  display: none;
+}
+
+.modelLogoSingle {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+:global([data-theme="dark"]) .modelLogo img:first-child {
+  display: none;
+}
+
+:global([data-theme="dark"]) .modelLogo img:last-child {
+  display: block;
+}
+
+.scheduledBadge {
+  --badge-bg: var(--color-warning-subtle);
+  --badge-fg: var(--color-warning-foreground);
 }
 .limit {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 .limitHead {
   display: flex;

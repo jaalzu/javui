@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   Button,
   ButtonGroup,
@@ -141,6 +141,7 @@ export const examples: Example[] = [
             variant="outline"
             aria-label="Add"
             startIcon={<PlusIcon />}
+            style={{ "--btn-icon": "var(--size-icon-sm)" } as CSSProperties}
           />
           <Input
             aria-label="Message"
@@ -180,7 +181,12 @@ export const examples: Example[] = [
       <div className={styles.constrained}>
         <div className={styles.row}>
           <ButtonGroup aria-label="Amount">
-            <Select aria-label="Currency" placeholder="$" items={currencies} />
+            <Select
+              aria-label="Currency"
+              placeholder="$"
+              items={currencies}
+              className={styles.compactSelect}
+            />
             <Input
               aria-label="Amount"
               placeholder="10.00"

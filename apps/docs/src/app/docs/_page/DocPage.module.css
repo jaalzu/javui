@@ -1,4 +1,18 @@
 /* ---------- Doc pages ---------- */
+.copyPageGroup {
+  --button-group-separator-color: var(--color-border-default);
+}
+
+:global([data-theme="light"]) .copyPageGroup {
+  --button-group-separator-color: transparent;
+}
+
+@media (prefers-color-scheme: light) {
+  :global(html:not([data-theme="dark"])) .copyPageGroup {
+    --button-group-separator-color: transparent;
+  }
+}
+
 .prose {
   max-width: 43rem;
   min-width: 0;

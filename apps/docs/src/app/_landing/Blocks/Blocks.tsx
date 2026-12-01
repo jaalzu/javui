@@ -5,30 +5,69 @@ import {
   Alert,
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   ButtonGroup,
   Card,
   Checkbox,
-  Field,
   RadioGroup,
   Heading,
   Input,
   Radio,
   Menu,
+  Modal,
+  ModalClose,
+  ModalContent,
+  ModalTrigger,
   Link,
-  Slider,
+  Select,
   Stack,
   Switch,
-  Text
+  Textarea,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableRow,
+  Text,
+  VisuallyHidden,
 } from "@javui/ui";
-import { ChartBarIcon, CheckIcon, GearIcon, SidebarIcon, SlidersIcon, StarIcon } from "@/icons";
-import { CaretDownIcon } from "@/icons";
+import {
+  ChartBarIcon,
+  CheckIcon,
+  ClockIcon,
+  CalendarIcon,
+  BackspaceIcon,
+  BoundingBoxIcon,
+  CodeIcon,
+  DatabaseIcon,
+  FileTextIcon,
+  GearIcon,
+  InfoIcon,
+  MinusIcon,
+  MagnifyingGlassIcon,
+  NetworkIcon,
+  PulseIcon,
+  SlackLogoIcon,
+  SparkleIcon,
+  XIcon,
+} from "@/icons";
+import { Mark } from "@/app/_shell/Logo/Logo";
+import cursorLight from "../imgs/cursor_light.svg";
+import cursorDark from "../imgs/cursor_dark.svg";
+import codexLight from "../imgs/codex_light.svg";
+import codexDark from "../imgs/codex_dark.svg";
+import claudeCode from "../imgs/claude-code.svg";
+import opencodeLight from "../imgs/opencode.svg";
+import opencodeDark from "../imgs/opencode-dark.svg";
+import spaceImage from "../imgs/space.jpg";
 import styles from "./Blocks.module.css";
 
 const cardPadding = {
-  paddingInline: "calc(var(--space-4) + var(--space-1) / 2)",
-  paddingBlock: "calc(var(--space-4) + var(--space-1) / 2)",
-} satisfies CSSProperties;
+  "--block-pad": "calc(var(--space-4) + var(--space-1) / 2)",
+  paddingInline: "var(--block-pad)",
+  paddingBlock: "var(--block-pad)",
+} as CSSProperties;
 
 /** Shared shell for every block: a surface card with a title, optional description and action. */
 function Block({
@@ -38,6 +77,9 @@ function Block({
   action,
   titleClassName,
   descriptionClassName,
+  beforeHeader,
+  hideHeader = false,
+  className,
   children,
 }: {
   id: string;
@@ -46,35 +88,41 @@ function Block({
   action?: ReactNode;
   titleClassName?: string;
   descriptionClassName?: string;
+  beforeHeader?: ReactNode;
+  hideHeader?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   return (
     <Card
       as="section"
       variant="surface"
-      className={styles.block}
+      className={`${styles.block} ${className ?? ""}`}
       style={cardPadding}
       aria-labelledby={id}
     >
       <Stack gap="4">
-        <div className={styles.blockHead}>
-          <Stack gap="1">
-            <Heading as="h3" size={6} id={id} className={titleClassName}>
-              {title}
-            </Heading>
-            {description && (
-              <Text
-                variant="caption"
-                size="lg"
-                tone="muted"
-                className={descriptionClassName}
-              >
-                {description}
-              </Text>
-            )}
-          </Stack>
-          {action}
-        </div>
+        {beforeHeader}
+        {!hideHeader && (
+          <div className={styles.blockHead}>
+            <Stack gap="1">
+              <Heading as="h3" size={6} id={id} className={titleClassName}>
+                {title}
+              </Heading>
+              {description && (
+                <Text
+                  variant="caption"
+                  size="lg"
+                  tone="muted"
+                  className={descriptionClassName}
+                >
+                  {description}
+                </Text>
+              )}
+            </Stack>
+            {action}
+          </div>
+        )}
         {children}
       </Stack>
     </Card>
@@ -88,55 +136,182 @@ function Controls() {
     <Block
       id="blk-controls"
       title="Controls"
-      description="Buttons, checkboxes and switches."
+      description={undefined}
+      action={
+        <div className={styles.windowControls}>
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label="Minimize"
+            startIcon={<MinusIcon />}
+          />
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label="Close"
+            startIcon={<XIcon />}
+          />
+        </div>
+      }
     >
       <Stack gap="4">
+        <Breadcrumb
+          items={[
+            { label: "Components", href: "/docs" },
+            { label: "Navigation", href: "/docs/components/navigation" },
+            { label: "Breadcrumb", href: "/docs/components/Breadcrumb" },
+            { label: "Controls" },
+          ]}
+          maxItems={3}
+          separator="/"
+          className={styles.controlBreadcrumb}
+        />
         <div className={styles.buttonRow}>
-          <Button size="sm">Save</Button>
-          <Button size="sm" variant="secondary">
-            Preview
-          </Button>
-          <Button size="sm" variant="danger">
-            Delete
-          </Button>
+          <Button size="sm">Primary</Button>
+          <Button size="sm" variant="secondary">Secondary</Button>
+          <Button size="sm" variant="outline">Outline</Button>
         </div>
-        <div className={styles.iconButtons}>
-          <Button
-            size="sm"
-            variant="ghost"
-            className={styles.iconButton}
-            aria-label="Filters"
-            startIcon={<SlidersIcon />}
+        <div className={styles.controlExamples}>
+          <Input
+            aria-label="Search"
+            placeholder="Search files"
+            endIcon={<MagnifyingGlassIcon className={styles.searchIcon} />}
           />
-          <Button
-            size="sm"
-            variant="ghost"
-            className={styles.iconButton}
-            aria-label="Sidebar"
-            startIcon={<SidebarIcon />}
+          <Textarea
+            aria-label="Comment"
+            placeholder="Add a comment"
+            rows={2}
+            resize="none"
           />
-          <Button
-            size="sm"
-            variant="ghost"
-            className={styles.iconButton}
-            aria-label="Favorites"
-            startIcon={<StarIcon />}
-          />
+          <div className={styles.controlBottomRow}>
+            <Checkbox
+              aria-label="Email updates"
+              defaultChecked
+              size="sm"
+              className={styles.controlCheckbox}
+            />
+            <Switch aria-label="Notifications" defaultChecked size="sm" />
+            <RadioGroup
+              className={styles.controlRadio}
+              legend={<VisuallyHidden>Choose a plan</VisuallyHidden>}
+              defaultValue="starter"
+              orientation="horizontal"
+            >
+              <Radio value="starter" label="" aria-label="Starter" />
+              <Radio value="business" label="" aria-label="Business" />
+            </RadioGroup>
+          </div>
+          <div className={styles.controlActionRow}>
+            <Modal>
+              <ModalTrigger size="sm" variant="secondary">
+                Open modal
+              </ModalTrigger>
+              <ModalContent
+                title="Control details"
+                closeLabel="Close control details"
+                actions={<ModalClose variant="primary">Done</ModalClose>}
+              >
+                <Text variant="body" size="sm">
+                  Review the current control settings before continuing.
+                </Text>
+              </ModalContent>
+            </Modal>
+            <Select
+              size="sm"
+              className={styles.controlSelect}
+              aria-label="Control mode"
+              placeholder="Mode"
+              items={[
+                { value: "standard", label: "Standard" },
+                { value: "advanced", label: "Advanced" },
+              ]}
+            />
+          </div>
         </div>
-        <Stack gap="2">
-          <Checkbox label="Email updates" defaultChecked size="md" />
-          <Switch label="Notifications" defaultChecked />
-          <RadioGroup legend="" defaultValue="starter">
-            <Radio value="starter" label="Starter" />
-            <Radio value="business" label="Business" />
-          </RadioGroup>
-          <Slider
-            label="Volume"
-            defaultValue={40}
-            className={styles.shortSlider}
-          />
-        </Stack>
       </Stack>
+    </Block>
+  );
+}
+
+const repoFiles = [
+  [".bun-install", "deleting all icon dependencies", "14 hours ago"],
+  [".bun-tmp", "fixing small icon bug prop", "14 hours ago"],
+  [".changeset", "A", "2 weeks ago"],
+  [".github/workflows", "ci: build library before typecheck", "2 weeks ago"],
+  [".vscode", "icons and button all set", "last month"],
+  ["apps/docs", "fixing small icon bug prop", "14 hours ago"],
+] as const;
+
+function Repository() {
+  return (
+    <Block
+      id="blk-repository"
+      title="Repository"
+      hideHeader
+      className={styles.repositoryBlock}
+    >
+      <div className={styles.repoShell}>
+        <div className={styles.repoHeader}>
+          <div className={styles.repoIdentity}>
+            <Avatar name="javalzu" src={spaceImage.src} size="sm" />
+            <div className={styles.repoTitle}>
+              <div className={styles.repoNameRow}>
+                <Text weight="medium">javalzu</Text>
+                <Text variant="caption" size="lg" tone="muted">
+                  Merge pull request #27 from javalzu/pre-release
+                </Text>
+                <CheckIcon className={styles.repoCheckIcon} />
+              </div>
+            </div>
+          </div>
+          <div className={styles.repoActions}>
+            <span className={`${styles.repoCommit} ${styles.repoCommitMeta}`}>
+              <Text variant="caption" size="lg" tone="subtle">
+                2f3f3d
+              </Text>
+              <span className={styles.repoCommitDot} aria-hidden="true">
+                ·
+              </span>
+              <Text variant="caption" size="lg" tone="subtle">
+                10 hours ago
+              </Text>
+            </span>
+            <span className={`${styles.repoCommit} ${styles.repoCommitCount}`}>
+              <ClockIcon />
+              <Text variant="caption" size="lg">
+                121 commits
+              </Text>
+            </span>
+          </div>
+        </div>
+        <Table aria-label="Repository files" className={styles.repoTable}>
+          <TableCaption hidden>
+            Repository files and recent commits
+          </TableCaption>
+          <TableBody>
+            {repoFiles.map(([name, message, time]) => (
+              <TableRow key={name}>
+                <TableCell>
+                  <span className={styles.repoFile}>
+                    <FileTextIcon size="sm" />
+                    {name}
+                  </span>
+                </TableCell>
+                <TableCell>
+                  <Text variant="caption" size="lg" tone="subtle">
+                    {name === ".changeset" ? "initial setup" : message}
+                  </Text>
+                </TableCell>
+                <TableCell align="end">
+                  <Text variant="caption" size="lg" tone="subtle">
+                    {time}
+                  </Text>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </Block>
   );
 }
@@ -153,7 +328,7 @@ function SavingsTargets() {
     <Block
       id="blk-targets"
       title="Savings Targets"
-      description="Active milestones for 2024."
+      description="Active savings milestones for 2026."
       titleClassName={styles.targetsTitle}
       descriptionClassName={styles.targetsDescription}
     >
@@ -164,6 +339,9 @@ function SavingsTargets() {
               {g.name}
             </Text>
             <span className={styles.goalTotal}>{g.target}</span>
+            <div className={styles.goalTrack} aria-hidden="true">
+              <span className={styles.goalFill} style={{ width: `${g.pct}%` }} />
+            </div>
             <div className={styles.goalHead}>
               <Text variant="caption" size="lg" tone="muted">
                 {g.pct}% achieved
@@ -181,7 +359,6 @@ function SavingsTargets() {
 }
 
 const history: [string, number, string][] = [
-  ["Dec", 55, "$1,100"],
   ["Jan", 72, "$1,440"],
   ["Feb", 48, "$960"],
   ["Mar", 90, "$1,800"],
@@ -199,7 +376,6 @@ function Contributions() {
       <div className={styles.bars} role="img" aria-label={summary}>
         {history.map(([m, v, label]) => (
           <div key={m} className={styles.barCol} aria-hidden="true">
-            <span className={styles.barValue}>{label}</span>
             <div className={styles.barTrack}>
               <div
                 className={styles.barFill}
@@ -210,7 +386,6 @@ function Contributions() {
           </div>
         ))}
         <div className={styles.barCol} aria-hidden="true">
-          <span className={styles.barValue}>$1,500</span>
           <div className={styles.barTrack}>
             <div
               className={`${styles.barFill} ${styles.barUpcoming}`}
@@ -222,7 +397,7 @@ function Contributions() {
       </div>
       <div className={styles.blockHead}>
         <Text tone="muted">Upcoming · May 2024</Text>
-        <Badge variant="brand">Scheduled</Badge>
+        <Badge className={styles.scheduledBadge}>Scheduled</Badge>
       </div>
     </Block>
   );
@@ -234,7 +409,15 @@ function Claimable() {
       id="blk-claim"
       title="Claimable Balance"
       titleClassName={styles.claimTitle}
-      action={<Badge variant="danger">Pending Setup</Badge>}
+      className={styles.claimableBlock}
+      action={
+        <Badge
+          variant="outline"
+          startIcon={<span className={styles.badgeDot} aria-hidden="true" />}
+        >
+          Pending Setup
+        </Badge>
+      }
     >
       <span className={`${styles.bigNumber} ${styles.bigNumberHero}`}>
         $1,211.29
@@ -248,24 +431,31 @@ function Claimable() {
           <dt>Processing Fee</dt>
           <dd className={styles.negative}>-$37.46</dd>
         </div>
+        <div className={styles.ledgerRow}>
+          <dt>Taxes</dt>
+          <dd className={styles.negative}>-$6</dd>
+        </div>
         <hr className={styles.ledgerDivider} />
         <div className={`${styles.ledgerRow} ${styles.ledgerTotal}`}>
           <dt>Total</dt>
-          <dd>$1,211.29 USD</dd>
+          <dd>$1,205.29 USD</dd>
         </div>
       </dl>
-      <Text variant="caption" size="lg" tone="muted">
+      <Text variant="caption" size="lg" tone="subtle">
         Balances over $10.00 are paid monthly once your bank is connected.
+        Payments are reviewed at the start of each month and deposited
+        automatically after approval.
       </Text>
     </Block>
   );
 }
 
-const holdings: [string, string, string][] = [
-  ["Vanguard", "450 Shares", "$612.00"],
-  ["S&P 500 VOO", "112 Shares", "$184.20"],
-  ["Apple AAPL", "85 Shares", "$21.40"],
-  ["Realty Income", "320 Shares", "$256.00"],
+const holdings: [string, string, number[]][] = [
+  ["Vanguard", "450 Shares", [35, 52, 44, 68]],
+  ["S&P 500 VOO", "112 Shares", [48, 42, 62, 55]],
+  ["Apple AAPL", "85 Shares", [24, 38, 31, 48]],
+  ["Realty Income", "320 Shares", [58, 48, 65, 62]],
+  ["Tesla TSLA", "64 Shares", [42, 58, 46, 74]],
 ];
 
 function Dividends() {
@@ -276,7 +466,7 @@ function Dividends() {
       description="Quarterly payouts across your holdings."
     >
       <ul className={styles.holdings}>
-        {holdings.map(([name, shares, amount]) => (
+        {holdings.map(([name, shares, points]) => (
           <li key={name} className={styles.holding}>
             <Avatar name={name} size="sm" />
             <span className={styles.holdingText}>
@@ -285,16 +475,14 @@ function Dividends() {
                 {shares}
               </Text>
             </span>
-            <span className={styles.amount}>{amount}</span>
+            <span className={styles.miniChart} aria-label={`${name} dividend trend`}>
+              {points.map((point, index) => (
+                <span key={`${name}-${index}`} style={{ height: `${point}%` }} />
+              ))}
+            </span>
           </li>
         ))}
       </ul>
-      <div
-        className={`${styles.ledgerRow} ${styles.ledgerTotal} ${styles.highlight}`}
-      >
-        <span>Total</span>
-        <span>$1,073.60</span>
-      </div>
     </Block>
   );
 }
@@ -310,6 +498,45 @@ const limits = [
 ] as const;
 
 function Usage() {
+  const models: { name: string; pct: string; icon: ReactNode }[] = [
+    {
+      name: "Cursor",
+      pct: "23%",
+      icon: (
+        <span className={styles.modelLogo}>
+          <img src={cursorLight.src} alt="" />
+          <img src={cursorDark.src} alt="" />
+        </span>
+      ),
+    },
+    {
+      name: "Claude Code",
+      pct: "18%",
+      icon: (
+        <img className={styles.modelLogoSingle} src={claudeCode.src} alt="" />
+      ),
+    },
+    {
+      name: "Codex",
+      pct: "31%",
+      icon: (
+        <span className={styles.modelLogo}>
+          <img src={codexLight.src} alt="" />
+          <img src={codexDark.src} alt="" />
+        </span>
+      ),
+    },
+    {
+      name: "OpenCode",
+      pct: "12%",
+      icon: (
+        <span className={styles.modelLogo}>
+          <img src={opencodeLight.src} alt="" />
+          <img src={opencodeDark.src} alt="" />
+        </span>
+      ),
+    },
+  ];
   return (
     <Block
       id="blk-usage"
@@ -356,8 +583,30 @@ function Usage() {
                 style={{ "--value": `${limit.pct}%` } as CSSProperties}
               />
             </div>
-            <Text variant="caption" size="lg" tone="muted">
+            <Text variant="caption" size="lg" tone="subtle">
               {limit.reset}
+            </Text>
+          </div>
+        ))}
+      </div>
+      <div className={styles.models} aria-label="Model usage">
+        <Text
+          variant="body"
+          size="sm"
+          tone="muted"
+          className={styles.modelsTitle}
+        >
+          AI coding tools usage
+        </Text>
+        {models.map(({ name, pct, icon }) => (
+          <div className={styles.model} key={name}>
+            <span className={styles.modelIcon}>{icon}</span>
+            <Text variant="caption" size="lg" tone="muted">
+              {name}
+            </Text>
+            <Text variant="caption" size="lg" weight="medium">
+              {pct.replace("%", "")}
+              <Text as="span" variant="caption" size="lg" tone="subtle">%</Text>
             </Text>
           </div>
         ))}
@@ -370,29 +619,50 @@ function Usage() {
 
 function SignIn() {
   return (
-    <Block id="blk-signin" title="Sign in">
-        <form
-          className={styles.signInForm}
-          onSubmit={(e) => e.preventDefault()}
-        >
+    <Block
+      id="blk-signin"
+      title="Log in to JavUI"
+      titleClassName={styles.signInTitle}
+      beforeHeader={<Mark className={styles.signInLogo} />}
+    >
+      <div className={styles.signInForm}>
         <Stack gap="3">
-          <Field label="Email Address">
-            <Input
-              type="email"
-              autoComplete="email"
-              placeholder="javalzu@gmail.com"
-            />
-          </Field>
-          <Field label="Password">
-            <Input type="password" autoComplete="current-password" />
-          </Field>
-          <Checkbox label="Remember me" defaultChecked />
-          <Button type="submit">Sign in</Button>
+          <Button
+            size="lg"
+            pill
+            variant="accent"
+            className={styles.signInButton}
+          >
+            Continue with Google
+          </Button>
+          <Button
+            size="lg"
+            pill
+            variant="secondary"
+            className={styles.signInButton}
+          >
+            Continue with email
+          </Button>
+          <Button
+            size="lg"
+            pill
+            variant="secondary"
+            className={styles.signInButton}
+          >
+            Log in with passkey
+          </Button>
         </Stack>
-      </form>
-      <Text variant="caption" size="lg" tone="muted">
-        Forgot it? <Link href="/docs">Reset your password</Link>
-      </Text>
+        <Text
+          variant="caption"
+          size="lg"
+          tone="muted"
+          className={styles.signInSignup}
+        >
+          Don&apos;t have an account?
+          <br />
+          <Link href="/docs">Sign up</Link>
+        </Text>
+      </div>
     </Block>
   );
 }
@@ -440,20 +710,118 @@ export function Blocks() {
     <div className={styles.blocks}>
       <div className={styles.col}>
         <Controls />
-        <SignIn />
       </div>
       <div className={styles.col}>
         <Contributions />
-        <Plan />
       </div>
       <div className={styles.col}>
         <Claimable />
-        <Dividends />
       </div>
       <div className={styles.col}>
         <Usage />
-        <SavingsTargets />
       </div>
+      <div className={`${styles.lowerRow} ${styles.authRow}`}>
+        <SignIn />
+        <Plan />
+        <Repository />
+      </div>
+      <div className={`${styles.lowerRow} ${styles.dataRow}`}>
+        <SavingsTargets />
+        <Dividends />
+        <AutomationCards />
+      </div>
+    </div>
+  );
+}
+
+function AutomationCards() {
+  const cards = [
+    {
+      icon: <BackspaceIcon />,
+      title: "Raise issue priority",
+      description:
+        "Raises priority when duplicate reports reach a chosen threshold.",
+      frequency: "Daily",
+      frequencyIcon: <CalendarIcon />,
+      action: "Raise priority",
+    },
+    {
+      icon: <PulseIcon />,
+      title: "SLA escalation",
+      description:
+        "Warns before deadlines, repeats reminders, and escalates breaches.",
+      frequency: "Hourly",
+      frequencyIcon: <ClockIcon />,
+      action: "Post SLA alerts",
+    },
+    {
+      icon: <BoundingBoxIcon />,
+      title: "Sequential approvals",
+      description:
+        "Routes requests through approvers in order, waiting for explicit approval.",
+      frequency: "Hourly",
+      frequencyIcon: <ClockIcon />,
+      action: "Route to next approver",
+    },
+    {
+      icon: <DatabaseIcon />,
+      title: "Suggest cleanup",
+      description:
+        "Reviews usage and suggests labels or actions to archive or delete.",
+      frequency: "Weekly",
+      frequencyIcon: <CalendarIcon />,
+      action: "Suggest cleanup",
+    },
+    {
+      icon: <NetworkIcon />,
+      title: "Summarize updates",
+      description:
+        "Creates a concise summary when a project receives new activity.",
+      frequency: "Daily",
+      frequencyIcon: <CalendarIcon />,
+      action: "Share summary",
+    },
+    {
+      icon: <SlackLogoIcon />,
+      title: "Flag blockers",
+      description:
+        "Highlights unresolved blockers before they affect the next milestone.",
+      frequency: "Hourly",
+      frequencyIcon: <ClockIcon />,
+      action: "Notify the team",
+    },
+  ];
+
+  return (
+    <div className={styles.automationGrid} aria-label="Automation suggestions">
+      {cards.map((card) => (
+        <button
+          type="button"
+          className={styles.automationCard}
+          key={card.title}
+        >
+          <span className={styles.automationIcon}>
+            {card.icon}
+            {card.title === "Sequential approvals" ? (
+              <Badge size="sm" className={styles.automationBadge}>
+                Beta
+              </Badge>
+            ) : null}
+          </span>
+          <span className={styles.automationTitle}>{card.title}</span>
+          <span className={styles.automationDescription}>
+            {card.description}
+          </span>
+          <span className={styles.automationMeta}>
+            <span>
+              {card.frequencyIcon}
+              {card.frequency}
+            </span>
+            <span aria-hidden="true">→</span>
+            <span>{card.action}</span>
+          </span>
+        </button>
+      ))}
     </div>
   );
 }

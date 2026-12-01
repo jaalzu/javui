@@ -97,7 +97,7 @@
       "$description": "Bottom edge of text fields: a soft gray that grounds the field in light theme."
     },
     "field-border-hover": {
-      "$value": "color-mix(in oklab, {color.primary-foreground} 16%, transparent)",
+      "$value": "color-mix(in oklab, {color.primary-foreground} 14%, transparent)",
       "$type": "color",
       "$description": "Border of a text field on hover: more contrast than the resting edge, while the fill stays put."
     },
@@ -222,7 +222,7 @@
       "$description": "Text on positive solid."
     },
     "warning-solid": {
-      "$value": "{primitive.color.warning.700}",
+      "$value": "oklch(0.6 0.14 70)",
       "$type": "color",
       "$description": "Warning background for strong feedback."
     },
@@ -242,7 +242,7 @@
       "$description": "Warning colored text and icons."
     },
     "warning-bright": {
-      "$value": "oklch(0.62 0.16 88)",
+      "$value": "oklch(0.72 0.16 82)",
       "$type": "color",
       "$description": "Brighter, more saturated warning for a tone that must read as yellow, such as an alert icon, title, border and background. The solid step stays darker for text on a solid fill."
     },

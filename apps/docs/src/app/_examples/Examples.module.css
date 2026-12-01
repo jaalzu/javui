@@ -76,15 +76,36 @@
 }
 
 .exampleCode {
+  position: relative;
+  margin-inline: var(--space-1);
+  margin-bottom: var(--space-1);
   background: var(--color-sunken);
-  border-top: var(--border-width-thin) solid var(--color-border-default);
+  border: var(--border-width-thin) solid color-mix(in oklab, var(--color-border-default) 55%, transparent);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 var(--border-width-thin) var(--space-2) color-mix(in oklab, var(--color-border-default) 60%, transparent);
 }
 
-.exampleCode summary {
+.exampleCodeHeader {
+  position: relative;
+}
+
+.exampleCodeHeader details {
+  width: 100%;
+}
+
+.exampleCodeHeader details {
+  flex: 1;
+  min-width: 0;
+}
+
+.exampleCode details summary {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-2);
+  padding-inline-end: 0;
+  padding-inline-end: var(--space-4);
   color: var(--color-secondary-foreground);
   font-size: var(--text-body-sm-size);
   cursor: pointer;
@@ -92,24 +113,28 @@
   transition: color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.exampleCode summary::-webkit-details-marker {
+.exampleCodeLabel {
+  padding-inline-end: var(--space-2);
+}
+
+.exampleCode details summary::-webkit-details-marker {
   display: none;
 }
 
-.exampleCode summary:hover {
+.exampleCode details summary:hover {
   color: var(--color-primary-foreground);
 }
 
-.exampleCode[open] summary {
-  display: none;
+.exampleCode details[open] summary {
+  display: flex;
   color: var(--color-primary-foreground);
 }
 
-.exampleCode summary:focus-visible {
+.exampleCode details summary:focus-visible {
   outline-offset: -3px;
 }
 
-.exampleCode[open] .chev {
+.exampleCode details[open] .chev {
   transform: rotate(180deg);
 }
 
@@ -117,14 +142,42 @@
   transition: transform var(--motion-duration-fast);
 }
 
-.exampleCode > div {
+.exampleCode details > div {
   border-radius: 0;
   border: 0;
   background: var(--color-sunken);
 }
 
+.exampleCodeCopy {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-target-min);
+  min-height: var(--size-target-min);
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-secondary-foreground);
+  cursor: pointer;
+}
+
+.exampleCode details[open] summary {
+  border-bottom: var(--border-width-thin) solid color-mix(in oklab, var(--color-border-default) 60%, transparent);
+}
+
+.exampleCodeCopy:hover {
+  color: var(--color-primary-foreground);
+}
+
+.exampleCode details :global([data-minimal]) button {
+  display: none;
+}
+
 :global([data-theme="dark"]) .exampleCode,
-:global([data-theme="dark"]) .exampleCode > div {
+:global([data-theme="dark"]) .exampleCode details > div {
   background: var(--color-card);
 }
 

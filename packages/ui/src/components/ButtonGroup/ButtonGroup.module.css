@@ -199,11 +199,6 @@
   inset-block-start: calc(var(--g-bs-block) * -1);
 }
 
-/* Secondary buttons have no border: their divider is a hairline inside the face. */
-.group > :is(button, a) + :is(button, a)[data-variant="secondary"] {
-  --btn-divider: var(--g-divider);
-}
-
 /* Focus, invalid and open triggers sit above their neighbours so their ring is never clipped. */
 .group
   :is(button, a, input, [role="combobox"]):is(
@@ -243,7 +238,7 @@
    not with the page. A theme-relative border would vanish on the inverted solid in both themes. */
 .separator {
   flex: 0 0 auto;
-  background: var(--color-inverted-divider);
+  background: var(--button-group-separator-color, var(--color-inverted-divider));
 }
 
 .group > .separator {

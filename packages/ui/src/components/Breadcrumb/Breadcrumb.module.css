@@ -6,7 +6,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -17,7 +17,7 @@
   .item {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
   .link,
@@ -66,7 +66,7 @@
   }
 
   .separatorGlyph {
-    /* Optical centering: the ">" ink sits slightly below the DM Sans line-box center. */
+    /* Optical centering: the ">" ink sits slightly below the Inter line-box center. */
     --breadcrumb-separator-optical-y: -0.03em;
     transform: translateY(var(--breadcrumb-separator-optical-y));
   }
@@ -87,13 +87,14 @@
     font: inherit;
     line-height: 1;
     cursor: pointer;
+    transform: translateY(var(--border-width-thin));
     transition:
       color var(--motion-duration-fast) var(--motion-easing-standard),
       background-color var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
   .ellipsis:hover {
-    background: var(--color-transparent-hover);
+    background: transparent;
     color: var(--color-primary-foreground);
   }
 

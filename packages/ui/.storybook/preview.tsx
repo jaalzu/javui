@@ -6,7 +6,7 @@ import { LinkProvider } from '../src'
 import './globals.css'
 import '../src/tokens/tailwind.css'
 // The library ships no @font-face: Storybook loads the fonts the tokens reference.
-import '@fontsource-variable/dm-sans/opsz.css'
+import '@fontsource-variable/inter/opsz.css'
 import '@fontsource-variable/source-serif-4/opsz.css'
 import '@fontsource/commit-mono/400.css'
 

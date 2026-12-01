@@ -4,18 +4,29 @@
  *   composes: surface from "../../styles/field-surface.module.css";
  * Padding, size, slots and variants stay in each component.
  * Public hook: --input-radius (default --radius-md).
- * Local hook: --field-hover-background, so a variant can change what hover paints.
+ * Local hooks: --field-fill (paint inside the padding box), --field-border-hover (edge on hover)
+ * and --field-hover-background, so a variant can change what the field or its hover paints without
+ * losing the border.
  */
 .surface {
+  --field-fill: var(--color-field);
   --field-hover-background: var(--color-control-hover);
+  --field-border-hover: var(--color-field-border-hover);
 
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  border: 0;
+  border: var(--border-width-thin) solid transparent;
   border-radius: var(--input-radius, var(--radius-md));
-  background: var(--color-field);
-  box-shadow: var(--shadow-field);
+  /* Fill in the padding box, gradient edge in the border box. One definition for every field. */
+  background:
+    linear-gradient(var(--field-fill), var(--field-fill)) padding-box,
+    linear-gradient(
+        to bottom,
+        var(--color-field-edge-top),
+        var(--color-field-edge-bottom)
+      )
+      border-box;
   color: var(--color-primary-foreground);
   font-family: var(--text-body-family);
   font-size: var(--text-body-size);
@@ -28,13 +39,14 @@
     color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
+/* Hover moves the emphasis to the edge: the fill never brightens, the border does. */
 .surface:hover:not(:focus):not(:disabled):not([data-disabled]):not([data-readonly]):not(
     [data-loading]
-  ),
+  ):not([data-invalid]):not([aria-invalid="true"]),
 .surface[data-force="hover"]:not(:focus):not(:disabled):not([data-disabled]):not(
     [data-readonly]
-  ):not([data-loading]) {
-  background: var(--field-hover-background);
+  ):not([data-loading]):not([data-invalid]):not([aria-invalid="true"]) {
+  border-color: var(--field-border-hover);
 }
 
 .surface:focus-visible,
@@ -68,7 +80,7 @@
 
 .surface[data-readonly],
 .surface[data-loading] {
-  background: var(--color-sunken);
+  --field-fill: var(--color-sunken);
 }
 
 .surface[data-loading] { cursor: progress; }
@@ -76,7 +88,7 @@
 .surface[data-disabled],
 .surface:disabled {
   border-color: var(--color-border-disabled);
-  background: var(--color-disabled);
+  --field-fill: var(--color-disabled);
   color: var(--color-disabled-foreground);
   opacity: 0.6;
   cursor: not-allowed;

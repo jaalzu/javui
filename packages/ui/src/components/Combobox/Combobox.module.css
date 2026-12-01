@@ -16,12 +16,9 @@
   padding: 0 var(--space-3);
 }
 
-.group:hover:not([data-disabled], [data-readonly], [data-loading]) {
-  background: var(--field-hover-background);
-}
-
+/* Hover lives on the border through the shared field surface; the fill stays put. */
 .group:active:not([data-disabled], [data-readonly], [data-loading]) {
-  background: var(--color-component-active);
+  --field-fill: var(--color-component-active);
 }
 
 .group:has(.input:focus-visible):not([data-pointer-action]) {
@@ -38,6 +35,7 @@
 .group[data-variant="ghost"] {
   background: transparent;
   box-shadow: none;
+  --field-border-hover: transparent;
 }
 
 .group[data-variant="ghost"]:hover:not([data-disabled], [data-readonly], [data-loading]) {
@@ -229,7 +227,6 @@
 /* ---------- Group (input + acciones) ---------- */
 
 .group {
-  composes: control from "../../styles/control.module.css";
   composes: surface from "../../styles/field-surface.module.css";
 }
 

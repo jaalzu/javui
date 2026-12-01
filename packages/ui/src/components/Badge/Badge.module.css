@@ -72,7 +72,8 @@
 .outline {
   --badge-bg: transparent;
   --badge-fg: var(--color-secondary-foreground);
-  --badge-ring: var(--shadow-inset-ring);
+  --badge-ring: inset 0 0 0 var(--border-width-thin)
+    var(--color-border-emphasis);
 }
 
 .brand {

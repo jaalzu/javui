@@ -11,6 +11,7 @@ export const generalSections: NavLink[] = [
 export const foundationSections: NavLink[] = [
   { href: "/docs/theming", label: "Theming" },
   { href: "/docs/colors", label: "Colors" },
+  { href: "/docs/color-usage", label: "Color usage" },
   { href: "/docs/surfaces", label: "Surfaces" },
   { href: "/docs/typography", label: "Typography" },
 ];

@@ -52,21 +52,21 @@
   width: 100%;
   height: 0.3125rem;
   border-radius: var(--radius-full);
-  background: var(--color-component);
+  background: var(--color-component-hover);
   transition: background-color var(--motion-duration-fast)
     var(--motion-easing-standard);
 }
 
 .indicator {
   border-radius: var(--radius-full);
-  background: var(--color-inverted-solid);
+  background: var(--color-brand-solid);
 }
 
 .thumb {
   width: var(--size-icon-sm);
   height: var(--size-icon-sm);
   box-sizing: border-box;
-  border: var(--border-width-thin) solid var(--color-border-strong);
+  border: var(--border-width-thin) solid var(--color-border-emphasis);
   border-radius: var(--radius-full);
   background: var(--color-card);
   transition: box-shadow var(--motion-duration-fast) var(--motion-easing-standard);

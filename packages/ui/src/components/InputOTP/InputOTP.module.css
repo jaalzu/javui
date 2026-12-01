@@ -38,10 +38,7 @@
   aspect-ratio: 1.08;
   margin: 0;
   padding: 0;
-  border: 0;
   border-radius: var(--input-radius, var(--radius-md));
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-default);
-  background: var(--color-card);
   color: var(--color-primary-foreground);
   font-family: var(--text-body-family);
   font-size: var(--_fs);
@@ -57,27 +54,17 @@
     box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .slot:focus-visible {
-  background: var(--color-brand-subtle);
-  color: var(--color-brand-foreground);
-}
-.slot:hover {
-  background: var(--color-card) !important;
-}
-.slot:focus:hover {
-  background: var(--color-brand-subtle) !important;
-}
-.slot:focus-visible {
-  background: var(--color-brand-subtle);
+  --field-fill: var(--color-brand-subtle);
   color: var(--color-brand-foreground);
   outline: var(--focus-ring-width) solid var(--color-brand-border-focus);
   outline-offset: 0;
-  box-shadow: none;
 }
 
 /* ghost variant: no resting background, no shadow */
 .wrapper[data-variant="ghost"] .slot {
   background: transparent;
   box-shadow: none;
+  --field-border-hover: transparent;
 }
 
 .wrapper[data-variant="ghost"] .slot:hover:not(:disabled):not([data-disabled]):not([data-readonly]):not([data-loading]) {
@@ -87,7 +74,7 @@
 /* outline variant: transparent background, border only */
 .wrapper[data-variant="outline"] .slot {
   background: transparent;
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-default);
+  border-color: var(--color-border-default);
 }
 
 .wrapper[data-variant="outline"] .slot:hover:not(:disabled):not([data-disabled]):not([data-readonly]):not([data-loading]) {
@@ -99,14 +86,13 @@
 }
 .slot[data-invalid],
 .slot[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 var(--border-width-thin)
-    var(--color-danger-border-default);
-  background: color-mix(in oklab, var(--color-danger-subtle) 40%, transparent);
+  border-color: var(--color-danger-border-default);
+  --field-fill: color-mix(in oklab, var(--color-danger-subtle) 40%, transparent);
   color: color-mix(in oklab, var(--color-danger-foreground) 72%, var(--color-primary-foreground));
 }
 .slot[data-invalid]:hover,
 .slot[aria-invalid="true"]:hover {
-  background: color-mix(in oklab, var(--color-danger-subtle) 40%, transparent) !important;
+  --field-fill: color-mix(in oklab, var(--color-danger-subtle) 40%, transparent) !important;
   color: color-mix(in oklab, var(--color-danger-foreground) 72%, var(--color-primary-foreground));
 }
 .slot[data-invalid]:focus-visible,
@@ -114,15 +100,15 @@
   outline-color: var(--color-danger-border-default);
 }
 .slot[data-readonly] {
-  background: var(--color-sunken);
+  --field-fill: var(--color-sunken);
 }
 .wrapper[data-loading] .slot {
   cursor: progress;
 }
 .slot[data-disabled],
 .slot:disabled {
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-disabled);
-  background: var(--color-disabled);
+  border-color: var(--color-border-disabled);
+  --field-fill: var(--color-disabled);
   color: var(--color-disabled-foreground);
   cursor: not-allowed;
 }
@@ -169,5 +155,5 @@
 /* `composes` must stay outside `@layer ui`: Turbopack rejects nested composes. */
 
 .slot {
-  composes: control from "../../styles/control.module.css";
+  composes: surface from "../../styles/field-surface.module.css";
 }

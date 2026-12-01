@@ -83,6 +83,7 @@
 /* ghost: no hover background and none on focus. Only the focus ring remains. */
 .root[data-appearance="ghost"] .textarea {
   --field-hover-background: transparent;
+  --field-border-hover: transparent;
 }
 
 /* outline: transparent with border only. */

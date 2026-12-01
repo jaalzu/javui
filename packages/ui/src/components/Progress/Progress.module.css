@@ -30,14 +30,14 @@
   height: 0.5rem;
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: var(--color-modal);
+  background: var(--color-component);
 }
 
 .indicator {
   display: block;
   height: 100%;
   border-radius: var(--radius-full);
-  background: var(--color-inverted-solid);
+  background: var(--color-brand-solid);
   transition: width var(--motion-duration-slow) var(--motion-easing-out);
 }
 

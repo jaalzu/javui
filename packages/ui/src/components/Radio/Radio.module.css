@@ -67,7 +67,7 @@
 }
 
 .card:hover {
-  background: var(--color-component-hover-subtle);
+  background: var(--color-transparent-hover);
 }
 
 .card .text {
@@ -79,8 +79,8 @@
 }
 
 .card:has(.radio[data-checked]) {
-  border-color: var(--color-border-strong);
-  background: var(--color-highlight);
+  border-color: var(--color-brand-border-default);
+  background: var(--color-brand-subtle);
 }
 
 .radio {
@@ -93,7 +93,7 @@
   height: calc(var(--size-icon-md) - (var(--border-width-thin) * 2));
   margin-block-start: 0;
   padding: 0;
-  border: var(--border-width-thin) solid var(--color-border-strong);
+  border: var(--border-width-thin) solid var(--color-border-emphasis);
   border-radius: var(--radius-full);
   background: var(--color-component);
   cursor: pointer;

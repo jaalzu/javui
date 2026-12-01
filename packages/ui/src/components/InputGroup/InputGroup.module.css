@@ -12,11 +12,7 @@
   width: 100%;
   min-height: var(--_h);
   padding-inline: var(--_px);
-  border: 0;
   border-radius: var(--input-radius, var(--radius-md));
-  background: transparent;
-  box-shadow: var(--shadow-default);
-  --field-hover-background: var(--color-component-hover-subtle);
   color: var(--color-primary-foreground);
   font-family: var(--text-body-family);
   font-size: var(--text-body-size);
@@ -48,31 +44,13 @@
   --icon-size: var(--size-icon-lg);
   --_gap: var(--icon-gap-lg);
 }
-:global([data-theme="dark"]) .group {
-  background: var(--color-transparent-hover);
-  box-shadow: 0 0 1px 2px rgb(161 161 161 / 0.58);
-  --field-hover-background: var(--color-component);
-}
-@media (prefers-color-scheme: dark) {
-  :global(html:not([data-theme="light"])) .group {
-    background: var(--color-transparent-hover);
-    box-shadow: 0 0 1px 1px rgb(105 105 105 / 0.6);
-    --field-hover-background: var(--color-component);
-  }
-}
-.group:hover:not(:has(.control:focus)):not(
-    :has(
-      .control:is(:disabled, [data-disabled], [data-readonly], [data-loading])
-    )
-  ),
-.group[data-force="hover"]:not(:has(.control:focus)) {
-  background: var(--field-hover-background);
-}
+/* Hover lives on the border through the shared field surface; the fill stays put. */
 
 /* ghost variant: no resting background, no shadow */
 .group[data-variant="ghost"] {
   background: transparent !important;
   box-shadow: none !important;
+  --field-border-hover: transparent;
 }
 
 .group[data-variant="ghost"]:hover:not(:has(.control:focus)):not(
@@ -112,22 +90,23 @@
   outline-color: var(--color-danger-solid);
 }
 .group:has(.control[data-readonly], .control[data-loading]) {
-  background: var(--color-sunken);
+  --field-fill: var(--color-sunken);
+  --field-border-hover: transparent;
 }
 .group[data-loading] {
   cursor: progress;
 }
-.group[data-loading] {
-  background: var(--color-control);
-  box-shadow: var(--shadow-control);
-}
 .group:has(.control[data-readonly]) {
-  background: var(--color-sunken);
-  box-shadow: var(--shadow-control);
+  --field-fill: var(--color-sunken);
+}
+/* Invalid keeps its danger edge on hover, after the quiet read-only state above. */
+.group:has(.control[data-invalid], .control[aria-invalid="true"]) {
+  --field-border-hover: var(--color-danger-solid);
 }
 .group:has(.control:is(:disabled, [data-disabled])) {
   border-color: var(--color-border-disabled);
-  background: var(--color-disabled);
+  --field-fill: var(--color-disabled);
+  --field-border-hover: var(--color-border-disabled);
   color: var(--color-disabled-foreground);
   cursor: not-allowed;
 }
@@ -248,5 +227,5 @@
 /* `composes` must stay outside `@layer ui`: Turbopack rejects nested composes. */
 
 .group {
-  composes: control from "../../styles/control.module.css";
+  composes: surface from "../../styles/field-surface.module.css";
 }

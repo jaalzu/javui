@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heading } from "@javui/ui";
+import { Heading, Link } from "@javui/ui";
 import { DocPage } from "@/app/docs/_page/DocPage";
 import s from "./color.module.css";
 
@@ -202,6 +202,10 @@ export default function Colors() {
       title="Colors"
       description="Every color is a semantic token. Light and dark values switch automatically."
     >
+      <p>
+        Looking for a component built from each token? See{" "}
+        <Link href="/docs/color-usage">Color usage</Link>.
+      </p>
       {groups.map((g) => (
         <section key={g.title}>
           <Heading as="h2" size={6}>

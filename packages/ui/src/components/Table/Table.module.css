@@ -3,6 +3,7 @@
   overflow-x: auto;
   border: var(--border-width-thin) solid var(--color-border-strong);
   border-radius: var(--radius-lg);
+  background: var(--color-table-surface);
 }
 
 .wrapper:focus-visible,

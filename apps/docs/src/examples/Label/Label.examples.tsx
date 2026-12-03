@@ -1,4 +1,4 @@
-import { Checkbox, Input, Label, Stack } from "@javui/ui";
+import { Checkbox, Input, Label, Stack } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Label.module.css";
 

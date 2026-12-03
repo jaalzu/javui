@@ -1,4 +1,4 @@
-import { Field, InputOTP } from "@javui/ui";
+import { Field, InputOTP } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./InputOTP.module.css";
 

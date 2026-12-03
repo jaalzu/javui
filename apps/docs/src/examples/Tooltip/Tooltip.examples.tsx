@@ -4,7 +4,7 @@ import {
   Kbd,
   Stack,
   Tooltip
-} from "@javui/ui";
+} from "@sireui/ui";
 import { CheckIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Tooltip.examples.module.css";

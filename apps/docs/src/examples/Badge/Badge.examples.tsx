@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import {
   Badge,
   Stack
-} from "@javui/ui";
+} from "@sireui/ui";
 import { ArrowRightIcon, CheckIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 

@@ -4,7 +4,6 @@ import {
   Alert,
   Avatar,
   Badge,
-  Box,
   Button,
   Card,
   CardContent,
@@ -15,8 +14,8 @@ import {
   Tabs,
   Text,
   Toggle,
-} from "@javui/ui";
-import { CodeBlock } from "@javui/ui/server";
+} from "@sireui/ui";
+import { CodeBlock } from "@sireui/ui/server";
 import { DocPage } from "@/app/docs/_page/DocPage";
 import { ColorValueReader } from "./ColorValueReader";
 import s from "./color-usage.module.css";
@@ -148,18 +147,32 @@ export default function ColorUsage() {
             token="sunken"
             use="Code blocks, wells and inset fields inside a card."
           >
-            <Box surface="sunken" size="xs" className={s.fullWidth}>
+            <div
+              className={s.fullWidth}
+              style={{
+                background: "var(--color-sunken)",
+                padding: "var(--space-2) var(--space-3)",
+                borderRadius: "var(--radius-md)",
+              }}
+            >
               <code>const total = sum(items);</code>
-            </Box>
+            </div>
           </Specimen>
 
           <Specimen
             token="highlight"
             use="Metrics, totals and goals that stand out inside a card."
           >
-            <Box surface="highlight" size="xs" className={s.fullWidth}>
+            <div
+              className={s.fullWidth}
+              style={{
+                background: "var(--color-highlight)",
+                padding: "var(--space-2) var(--space-3)",
+                borderRadius: "var(--radius-md)",
+              }}
+            >
               <strong>94%</strong> coverage
-            </Box>
+            </div>
           </Specimen>
 
           <Specimen

@@ -1,4 +1,4 @@
-import { Text, VisuallyHidden } from "@javui/ui";
+import { Text, VisuallyHidden } from "@sireui/ui";
 import { defineHero, type Example } from "@/docs/example";
 
 export const hero = defineHero(

@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { Button, ButtonGroup, Menu } from "@javui/ui";
+import { Button, ButtonGroup, Menu } from "@sireui/ui";
 import { CaretDownIcon, CheckIcon, CopyIcon, StarIcon, TrashIcon } from "@/icons";
 
 export function ButtonGroupDropdownExample() {

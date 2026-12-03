@@ -1,7 +1,7 @@
 import {
   Breadcrumb,
   Stack
-} from "@javui/ui";
+} from "@sireui/ui";
 import { FileTextIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 

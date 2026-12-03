@@ -12,7 +12,8 @@
   --btn-gap: var(--icon-gap-md);
   --btn-icon: var(--size-icon-md);
   --btn-radius: var(--radius-md);
-  --btn-press-scale: 0.98; /* Overridden per size below. */
+  --btn-press-scale: 1;
+  --btn-press-filter: brightness(1.08);
   --icon-size: var(--btn-icon); /* Slot icons follow the button size. */
   gap: var(--btn-gap);
   min-width: var(--size-target-min);
@@ -67,10 +68,11 @@
   background-color: var(--btn-bg-hover);
 }
 
-/* Press: the whole button compresses (box, icon and label together), so the text never drifts on its own. */
+/* Press: optional scale and brightness via CSS custom properties. */
 .button:active:not([data-disabled]),
 .button[data-force="active"]:not([data-disabled]) {
   transform: scale(var(--btn-press-scale));
+  filter: var(--btn-press-filter);
 }
 
 .button:focus-visible,

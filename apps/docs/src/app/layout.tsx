@@ -26,8 +26,8 @@ const themeInitScript = `(function () {
 
 export const metadata: Metadata = {
   title: {
-    default: "ui-lib: a zen component library",
-    template: "%s · ui-lib",
+    default: "SireUI: a zen component library",
+    template: "%s · SireUI",
   },
   description: "A zen component library made for humans and agents.",
   icons: { icon: "/favicon.svg" },

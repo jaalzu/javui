@@ -1,4 +1,4 @@
-# @javui/ui
+# @sireui/ui
 
 ## 0.1.0
 

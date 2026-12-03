@@ -4,7 +4,7 @@ The package is consumed from its built `dist` output and public exports.
 
 ## Current consumption
 
-Consumer apps import `@javui/ui` or `@javui/ui/server`, never `@/ui`. Import `tokens.css` and optionally
+Consumer apps import `@sireui/ui` or `@sireui/ui/server`, never `@/ui`. Import `tokens.css` and optionally
 `tailwind.css`; `CodeBlock` exists only in the server entry. The package ships
 no fonts, so the consumer loads its own.
 The package has no Next-specific directives and works with or without `cacheComponents`. In Next App

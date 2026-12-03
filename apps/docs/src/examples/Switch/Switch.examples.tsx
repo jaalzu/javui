@@ -1,4 +1,4 @@
-import { Field, Stack, Switch } from "@javui/ui";
+import { Field, Stack, Switch } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 const rowWidth = {

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { Button, Link } from "@javui/ui";
+import { Button, Link } from "@sireui/ui";
 import styles from "./MobileNav.module.css";
 
 type NavLink = { href: string; label: string };

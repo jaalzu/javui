@@ -10,26 +10,26 @@ const uiSrc = path.resolve(here, "../../packages/ui/src");
 const src = (...segments: string[]) =>
   path.relative(here, path.join(uiSrc, ...segments)).replaceAll("\\", "/");
 
-// Source mode: `next dev` resolves @javui/ui to packages/ui/src so edits show up
+// Source mode: `next dev` resolves @sireui/ui to packages/ui/src so edits show up
 // without rebuilding dist. `next build` keeps consuming dist through the package
-// exports, and JAVUI_SOURCE=0 forces dist even in dev.
+// exports, and SIREUI_SOURCE=0 forces dist even in dev.
 const sourceMode =
-  process.env.NODE_ENV !== "production" && process.env.JAVUI_SOURCE !== "0";
+  process.env.NODE_ENV !== "production" && process.env.SIREUI_SOURCE !== "0";
 
 /**
- * CSS entry points cannot resolve through the `@javui/ui` package alias above,
+ * CSS entry points cannot resolve through the `@sireui/ui` package alias above,
  * so each public stylesheet gets its own alias. Both Turbopack and webpack read
  * these absolute paths.
  */
 const sourceAliases: Record<string, string> = {
-  "@javui/ui": src("index.ts"),
-  "@javui/ui/server": src("server.ts"),
-  "@javui/ui/tokens.css": src("tokens/tokens.css"),
-  "@javui/ui/tailwind.css": src("tokens/tailwind.css"),
+  "@sireui/ui": src("index.ts"),
+  "@sireui/ui/server": src("server.ts"),
+  "@sireui/ui/tokens.css": src("tokens/tokens.css"),
+  "@sireui/ui/tailwind.css": src("tokens/tailwind.css"),
 };
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@javui/ui"],
+  transpilePackages: ["@sireui/ui"],
   /* config options here */
   allowedDevOrigins: ["192.168.100.*"],
   cacheComponents: true,

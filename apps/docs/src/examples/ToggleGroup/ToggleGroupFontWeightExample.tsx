@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Field, Text, ToggleGroup, ToggleGroupItem } from "@javui/ui";
+import { Field, Text, ToggleGroup, ToggleGroupItem } from "@sireui/ui";
 import styles from "./ToggleGroupFontWeightExample.module.css";
 
 const weights = [

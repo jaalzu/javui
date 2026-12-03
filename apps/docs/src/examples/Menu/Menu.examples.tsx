@@ -2,9 +2,9 @@ import {
   Kbd,
   Menu,
   type MenuEntry
-} from "@javui/ui";
+} from "@sireui/ui";
 import { ArchiveIcon, BookOpenIcon, DotsThreeIcon, ExportIcon, FileCsvIcon, FilePdfIcon, FileTextIcon, GearIcon, HouseIcon, LifebuoyIcon, QuestionIcon, ShieldCheckIcon, SlidersIcon, PulseIcon, TrashIcon, UserCircleIcon } from "@/icons";
-import { MenuBar } from "@javui/ui";
+import { MenuBar } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Menu.examples.module.css";
 

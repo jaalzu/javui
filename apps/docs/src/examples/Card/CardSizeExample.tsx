@@ -19,7 +19,7 @@ import {
   Link,
   Stack,
   Text
-} from "@javui/ui";
+} from "@sireui/ui";
 import { MinusIcon, PlusIcon } from "@/icons";
 
 const sizes = [

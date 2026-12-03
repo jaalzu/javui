@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Field, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, Kbd, Spinner, Stack } from "@javui/ui";
+import { Field, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, Kbd, Spinner, Stack } from "@sireui/ui";
 import {
   defineHero,
   ex,

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Link } from "@javui/ui";
+import { Link } from "@sireui/ui";
 import layout from "./DocsLayout.module.css";
 import {
   componentLinks,

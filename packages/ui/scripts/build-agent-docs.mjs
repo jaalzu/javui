@@ -125,7 +125,7 @@ const componentsManifest = allExported.map((name) => {
     category: m.category,
     base: m.base === "base-ui" ? "Built on Base UI (@base-ui/react)" : "Own component",
     description: doc?.description?.trim() || null,
-    import: `import { ${name} } from "${serverExported.includes(name) ? "@javui/ui/server" : "@javui/ui"}";`,
+    import: `import { ${name} } from "${serverExported.includes(name) ? "@sireui/ui/server" : "@sireui/ui"}";`,
     renders: m.renders,
     composition: m.composition,
     whenToUse: m.whenToUse,
@@ -265,7 +265,7 @@ writeFileSync(join(outDir, "tokens.json"), JSON.stringify(tokensOut, null, 2));
 
 // ---- 4. Manifest ----
 const importFor = (name) =>
-  `import { ${name} } from "${serverExported.includes(name) ? "@javui/ui/server" : "@javui/ui"}";`;
+  `import { ${name} } from "${serverExported.includes(name) ? "@sireui/ui/server" : "@sireui/ui"}";`;
 const exportIndex = allExported.map((name) => ({
   name,
   category: meta[name].category ?? null,

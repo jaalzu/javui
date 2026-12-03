@@ -1,8 +1,8 @@
-import { Card, CardContent, CardHeader, CardTitle, Heading, Link, Stack, Text } from "@javui/ui";
+import { Card, CardContent, CardHeader, CardTitle, Heading, Link, Stack, Text } from "@sireui/ui";
 
 const scenarios = [
-  ["/", "1. Básico", "Tokens y componentes de JavUI en una app mínima."],
-  ["/tailwind", "2. Tailwind", "Tokens de JavUI usados como utilidades en una pantalla real."],
+  ["/", "1. Básico", "Tokens y componentes de SireUI en una app mínima."],
+  ["/tailwind", "2. Tailwind", "Tokens de SireUI usados como utilidades en una pantalla real."],
 ] as const;
 
 export default function Home() {

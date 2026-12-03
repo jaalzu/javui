@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { Button,
   Kbd,
   Tooltip
-} from "@javui/ui";
+} from "@sireui/ui";
 import { MoonIcon, SunIcon } from "@/icons";
 import styles from "./ThemeSwitcher.module.css";
 

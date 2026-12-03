@@ -1,4 +1,4 @@
-import { Alert, Button } from "@javui/ui";
+import { Alert, Button } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Alert.examples.module.css";
 

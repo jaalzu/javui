@@ -1,4 +1,4 @@
-import { Accordion, Text } from "@javui/ui";
+import { Accordion, Text } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 const accordionItems = [

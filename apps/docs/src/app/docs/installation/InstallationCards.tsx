@@ -1,4 +1,4 @@
-import { Link } from "@javui/ui";
+import { Link } from "@sireui/ui";
 import styles from "./InstallationCards.module.css";
 
 const paths = [
@@ -10,7 +10,7 @@ const paths = [
   {
     href: "#existing-project",
     title: "Existing project",
-    text: "Add JavUI to an app you already have.",
+    text: "Add SireUI to an app you already have.",
   },
 ];
 

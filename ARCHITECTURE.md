@@ -1,4 +1,4 @@
-# ui-lib architecture contract
+# SireUI architecture contract
 
 This document describes the rules for the internal v1 design system. It is intentionally
 stricter than a general-purpose React component library: the goal is a predictable system for

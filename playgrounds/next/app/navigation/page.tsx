@@ -1,4 +1,4 @@
-import { Accordion, Breadcrumb, Collapsible, CollapsibleContent, CollapsibleTrigger, Pagination, Stack, Tabs, Text, ToggleGroup, ToggleGroupItem } from "@javui/ui";
+import { Accordion, Breadcrumb, Collapsible, CollapsibleContent, CollapsibleTrigger, Pagination, Stack, Tabs, Text, ToggleGroup, ToggleGroupItem } from "@sireui/ui";
 export default function NavigationPage() { return <Stack gap="5">
   <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Navigation" }]} />
   <Tabs aria-label="Secciones" items={[{ value: "one", label: "Overview", content: <Text>Vista general.</Text> }, { value: "two", label: "Details", content: <Text>Detalles.</Text> }]} />

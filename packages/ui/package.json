@@ -1,5 +1,5 @@
 {
-  "name": "@javui/ui",
+  "name": "@sireui/ui",
   "version": "0.1.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -9,11 +9,11 @@
   "author": "Javier Alzú",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jaalzu/javui.git",
+    "url": "git+https://github.com/jaalzu/sireui.git",
     "directory": "packages/ui"
   },
-  "homepage": "https://github.com/jaalzu/javui#readme",
-  "bugs": "https://github.com/jaalzu/javui/issues",
+  "homepage": "https://github.com/jaalzu/sireui#readme",
+  "bugs": "https://github.com/jaalzu/sireui/issues",
   "sideEffects": [
     "**/*.css"
   ],

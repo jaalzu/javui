@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Stack, useToast } from "@javui/ui";
+import { Button, Stack, useToast } from "@sireui/ui";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

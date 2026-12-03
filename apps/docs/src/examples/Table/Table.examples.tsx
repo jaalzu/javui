@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
   type MenuEntry
-} from "@javui/ui";
+} from "@sireui/ui";
 import { DotsThreeIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Table.examples.module.css";

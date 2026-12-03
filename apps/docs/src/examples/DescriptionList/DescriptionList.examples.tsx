@@ -1,4 +1,4 @@
-import { DescriptionList, DescriptionListDetails, DescriptionListTerm } from "@javui/ui";
+import { DescriptionList, DescriptionListDetails, DescriptionListTerm } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 export const hero = defineHero(

@@ -24,8 +24,6 @@ export type {
   DescriptionListProps,
   DescriptionListTermProps,
 } from "./components/DescriptionList";
-export { NameValueList } from "./components/NameValueList";
-export type { NameValueItem, NameValueListProps } from "./components/NameValueList";
 
 // Layout
 export { Stack } from "./components/Stack";
@@ -34,10 +32,6 @@ export { Grid } from "./components/Grid";
 export type { GridProps } from "./components/Grid";
 export { Container } from "./components/Container";
 export type { ContainerProps, ContainerSize } from "./components/Container";
-export { Box } from "./components/Box";
-export type { BoxProps, BoxSize, BoxSurface } from "./components/Box";
-export { useControllableState } from "./hooks/useControllableState";
-export type { UseControllableStateOptions } from "./hooks/useControllableState";
 export { AspectRatio } from "./components/AspectRatio";
 export type { AspectRatioProps, AspectRatioElement } from "./components/AspectRatio";
 

@@ -13,7 +13,7 @@ import {
   Stack,
   Text,
   Textarea,
-} from "@javui/ui";
+} from "@sireui/ui";
 import { PaperPlaneTiltIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 

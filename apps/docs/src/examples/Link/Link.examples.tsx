@@ -3,8 +3,8 @@ import {
   Link,
   Stack,
   Text
-} from "@javui/ui";
-import { CodeBlock } from "@javui/ui/server";
+} from "@sireui/ui";
+import { CodeBlock } from "@sireui/ui/server";
 import { GithubLogoIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 
@@ -33,7 +33,7 @@ export const extras = (
       minimal
       code={`"use client";
 
-import { useLinkComponent } from "@javui/ui";
+import { useLinkComponent } from "@sireui/ui";
 
 export function CardLink({ href, children }: { href: string; children: React.ReactNode }) {
   const LinkComponent = useLinkComponent();

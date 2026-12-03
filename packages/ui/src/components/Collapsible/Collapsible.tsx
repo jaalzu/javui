@@ -19,7 +19,16 @@ export type CollapsibleProps = {
   className?: string;
 };
 
-/** An interactive component which expands/collapses a panel. Compose it with `CollapsibleTrigger` and `CollapsibleContent`. */
+/**
+ * An interactive component which expands/collapses a panel. Compose it with `CollapsibleTrigger` and `CollapsibleContent`.
+ * @example
+ * ```tsx
+ * <Collapsible>
+ *   <CollapsibleTrigger>Show details</CollapsibleTrigger>
+ *   <CollapsibleContent>Hidden content</CollapsibleContent>
+ * </Collapsible>
+ * ```
+ */
 export function Collapsible({
   children,
   defaultOpen = false,

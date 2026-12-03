@@ -8,7 +8,7 @@ import {
   Select,
   Stack,
   Textarea,
-} from "@javui/ui";
+} from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import { FieldValidationForm } from "./FieldValidation";
 import { fieldValidationCode } from "./FieldValidation.code";

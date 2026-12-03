@@ -3,7 +3,7 @@ import {
   Button,
   Heading,
   Link
-} from "@javui/ui";
+} from "@sireui/ui";
 import { CaretLeftIcon, CaretRightIcon } from "@/icons";
 import styles from "./DocPage.module.css";
 import { CopyPage } from "./CopyPage";

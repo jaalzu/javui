@@ -1,4 +1,4 @@
-import { Text } from "@javui/ui";
+import { Text } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 export const hero = defineHero(

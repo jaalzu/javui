@@ -11,7 +11,7 @@ import {
   ButtonGroupSeparator,
   Menu,
   type MenuEntry
-} from "@javui/ui";
+} from "@sireui/ui";
 import { CaretDownIcon, CheckIcon, CopyIcon, FileTextIcon } from "@/icons";
 import shell from "../../_shell/shell.module.css";
 import styles from "./DocPage.module.css";

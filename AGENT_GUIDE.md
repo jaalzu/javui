@@ -1,4 +1,4 @@
-# Using ui-lib as an agent
+# Using SireUI as an agent
 
 This file is for an agent that **consumes** the library (builds screens with it). If you are changing the library itself, read `AGENTS.md` instead.
 
@@ -18,18 +18,18 @@ The package ships focused machine-readable documentation. Query the manifest for
 2. **Semantic tokens only.** `--color-card`, `--color-primary-foreground`, `--space-4`, `--text-body-size`. Never `--primitive-*`, hex colors, pixel values or font names.
 3. **Every control has an accessible name.** `Field label`, the component's own `label` or `legend`, or `aria-label`.
 4. **Heading order.** One `h1` per page, no skipped levels. Change the look with `size`, not the level.
-5. **Import from the package.** `import { Button, Stack, Heading } from "@javui/ui";`; import `CodeBlock` only from `@javui/ui/server`. Never use `@/ui`.
+5. **Import from the package.** `import { Button, Stack, Heading } from "@sireui/ui";`; import `CodeBlock` only from `@sireui/ui/server`. Never use `@/ui`.
 6. **Limit page width with CSS.** Use `max-width` with `--container-*` and center with `margin-inline: auto`.
 7. **Do not rebuild behavior.** Modal, Select, Tabs, Tooltip, Checkbox, Radio, Switch and Button come from Base UI; do not recreate focus, keyboard or ARIA handling.
 7. **Tooltips are optional extras.** Never put required information only in a tooltip.
-8. **Icons are named components.** Import them from `@javui/ui` (`import { CheckIcon, ArrowRightIcon } from "@javui/ui";`). Never draw an `<svg>` or write a `<path>` by hand. Pick the size with `size` (`xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32) and use `weight="fill"` only for an active or selected state. Icon-only controls still need an accessible name.
+8. **Icons come from your app's icon library.** `@sireui/ui` provides the `<Icon>` wrapper for sizing (`xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32) and `startIcon`/`endIcon` slots, but does not bundle an icon set—pass your own icon components (e.g., Phosphor or Lucide) into `startIcon`/`endIcon`. Never draw an `<svg>` or write a `<path>` by hand. Icon-only controls still need an accessible name.
 
 ## 3. Example: a small form
 
 Empty states should vary their content within a page to avoid redundancy for screen readers.
 
 ```tsx
-import { Button, Field, Heading, Input, Stack, Textarea } from "@javui/ui";
+import { Button, Field, Heading, Input, Stack, Textarea } from "@sireui/ui";
 
 export function Contact() {
   return (
@@ -63,7 +63,7 @@ In Next App Router, mount `LinkProvider` inside a client `Providers` component; 
 
 Static primitives such as `Text`, `Heading`, `Stack`, `Grid`, `Container` and `Card` are intended
 to work from Server Components. Interactive controls and components that use state, effects,
-context, browser APIs or Base UI behavior require a client boundary. `CodeBlock` is server-only: import it from `@javui/ui/server`, not from a client component. The package has no Next-specific directives, so it works with or without `cacheComponents`.
+context, browser APIs or Base UI behavior require a client boundary. `CodeBlock` is server-only: import it from `@sireui/ui/server`, not from a client component. The package has no Next-specific directives, so it works with or without `cacheComponents`.
 
 Use `useTransition`, memoization and list virtualization only when a measured interaction needs
 them. Virtualized lists must preserve keyboard navigation, accessible names and the semantics of
@@ -106,13 +106,13 @@ in IE11, which is outside the library's browser support target.
 
 ## 10. Package and CSS entry points
 
-Import `@javui/ui/tokens.css` (required), with optional `tailwind.css`. The package ships no fonts and no page styles: the `--font-family-*` tokens name the preferred families first and fall back to the system stack, so the app loads its own fonts.
-With Tailwind v4 the canonical order is `tailwindcss` → `@javui/ui/tokens.css`
-→ `@javui/ui/tailwind.css`. In Next.js use `@tailwindcss/postcss` in `postcss.config.mjs`; do not apply
+Import `@sireui/ui/tokens.css` (required), with optional `tailwind.css`. The package ships no fonts and no page styles: the `--font-family-*` tokens name the preferred families first and fall back to the system stack, so the app loads its own fonts.
+With Tailwind v4 the canonical order is `tailwindcss` → `@sireui/ui/tokens.css`
+→ `@sireui/ui/tailwind.css`. In Next.js use `@tailwindcss/postcss` in `postcss.config.mjs`; do not apply
 a Tailwind loader to every `*.css` (for example `turbopack.rules` with `@tailwindcss/turbopack`).
 That loader strips the library's CSS Modules: the HTML loses its `class` attributes and components
 render unstyled.
 
-`CodeBlock` exists only at `@javui/ui/server`. `ModalContent` requires `closeLabel`, for example
+`CodeBlock` exists only at `@sireui/ui/server`. `ModalContent` requires `closeLabel`, for example
 `<ModalContent title="Confirm" closeLabel="Close">...</ModalContent>`. The package has no Next-specific
 directives, so it works with or without `cacheComponents`.

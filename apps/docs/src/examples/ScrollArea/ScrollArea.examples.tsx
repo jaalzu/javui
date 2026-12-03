@@ -1,4 +1,4 @@
-import { ScrollArea, Stack, Text } from "@javui/ui";
+import { ScrollArea, Stack, Text } from "@sireui/ui";
 import { defineHero, type Example } from "@/docs/example";
 
 export const hero = defineHero(

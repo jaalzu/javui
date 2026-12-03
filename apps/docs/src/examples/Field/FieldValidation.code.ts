@@ -1,7 +1,7 @@
 export const fieldValidationCode = `"use client";
 
 import { useState, type FormEvent } from "react";
-import { Button, Field, Input, Stack } from "@javui/ui";
+import { Button, Field, Input, Stack } from "@sireui/ui";
 
 export function FieldValidationForm() {
   const [email, setEmail] = useState("");

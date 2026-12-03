@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Heading, Link, Table } from "@javui/ui";
-import { CodeBlock } from "@javui/ui/server";
+import { Heading, Link, Table } from "@sireui/ui";
+import { CodeBlock } from "@sireui/ui/server";
 import { DocPage } from "@/app/docs/_page/DocPage";
 
 export const metadata: Metadata = { title: "Layout" };

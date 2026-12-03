@@ -1,4 +1,4 @@
-import { Badge, Stack } from "@javui/ui";
+import { Badge, Stack } from "@sireui/ui";
 import { defineHero, type Example } from "@/docs/example";
 
 export const hero = defineHero(

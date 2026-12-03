@@ -1,7 +1,7 @@
 import {
   Sidebar,
   Text
-} from "@javui/ui";
+} from "@sireui/ui";
 import { ChartLineIcon, GearIcon } from "@/icons";
 import { defineHero, type Example } from "@/docs/example";
 

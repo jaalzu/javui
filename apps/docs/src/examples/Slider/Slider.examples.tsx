@@ -1,4 +1,4 @@
-import { Slider } from "@javui/ui";
+import { Slider } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Slider.examples.module.css";
 

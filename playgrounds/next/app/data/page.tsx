@@ -1,5 +1,5 @@
-import { Avatar, AvatarGroup, DescriptionList, DescriptionListDetails, DescriptionListTerm, EmptyState, Progress, ScrollArea, Skeleton, Stack, Table, Text } from "@javui/ui";
-import { CodeBlock } from "@javui/ui/server";
+import { Avatar, AvatarGroup, DescriptionList, DescriptionListDetails, DescriptionListTerm, EmptyState, Progress, ScrollArea, Skeleton, Stack, Table, Text } from "@sireui/ui";
+import { CodeBlock } from "@sireui/ui/server";
 export default function DataPage() { return <Stack gap="5">
   <Table caption="Miembros" columns={[{ key: "name", header: "Nombre" }, { key: "role", header: "Rol" }]} rows={[{ name: "Ada", role: "Admin" }, { name: "Grace", role: "Editor" }]} />
   <AvatarGroup aria-label="Miembros del equipo"><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>

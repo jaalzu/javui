@@ -10,8 +10,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@javui/ui";
-import { CodeBlock } from "@javui/ui/server";
+} from "@sireui/ui";
+import { CodeBlock } from "@sireui/ui/server";
 import { WarningIcon } from "@/icons";
 import {
   PackageManagerCode,

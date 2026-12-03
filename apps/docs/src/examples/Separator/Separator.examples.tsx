@@ -1,4 +1,4 @@
-import { Separator, Stack, Text } from "@javui/ui";
+import { Separator, Stack, Text } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Separator.examples.module.css";
 

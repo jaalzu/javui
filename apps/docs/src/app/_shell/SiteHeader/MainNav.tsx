@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { Button } from "@javui/ui";
+import { Button } from "@sireui/ui";
 import styles from "./SiteHeader.module.css";
 
 type NavLink = { href: string; label: string };

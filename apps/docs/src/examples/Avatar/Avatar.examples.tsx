@@ -2,7 +2,7 @@ import {
   Avatar,
   AvatarGroup,
   Stack
-} from "@javui/ui";
+} from "@sireui/ui";
 import { CheckIcon, GearIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 

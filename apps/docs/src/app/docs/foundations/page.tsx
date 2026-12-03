@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heading, Link, Text } from "@javui/ui";
+import { Heading, Link, Text } from "@sireui/ui";
 import { DocPage } from "@/app/docs/_page/DocPage";
 
 export const metadata: Metadata = { title: "Foundations" };
@@ -9,7 +9,7 @@ export default function Foundations() {
     <DocPage
       href="/docs/foundations"
       title="Foundations"
-      description="The visual language shared by every surface and component in ui-lib."
+      description="The visual language shared by every surface and component in SireUI."
     >
       <p>Foundations define the decisions that should remain consistent across an application. They are not components and they do not impose a page layout.</p>
 

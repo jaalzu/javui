@@ -1,10 +1,10 @@
 {
   "$comment": "Hand-written guidance for agents that cannot be derived from types or TSDoc. Props, descriptions and examples are generated from the source. scripts/build-agent-docs.mjs fails if an export in src/ui/index.ts has no entry here, or the other way around.",
   "$integration": [
-    "Tailwind v4 import order: `tailwindcss` -> `@javui/ui/tokens.css` -> `@javui/ui/tailwind.css`. Without Tailwind: only `@javui/ui/tokens.css`. The package does not ship page styles, fonts, `base.css` or `global.css`.",
+    "Tailwind v4 import order: `tailwindcss` -> `@sireui/ui/tokens.css` -> `@sireui/ui/tailwind.css`. Without Tailwind: only `@sireui/ui/tokens.css`. The package does not ship page styles, fonts, `base.css` or `global.css`.",
     "Next.js + Tailwind: use `@tailwindcss/postcss` in `postcss.config.mjs`. Do not apply a Tailwind loader to every `*.css` (for example `turbopack.rules` with `@tailwindcss/turbopack`): it strips the library's CSS Modules, the HTML loses its `class` attributes and components render unstyled.",
     "Theme: set `data-theme=\"light|dark\"` on `<html>` before the first paint. With `next-themes` use `attribute=\"data-theme\"`; a `system` theme resolves to `light` or `dark`, never `system`. Add `suppressHydrationWarning` to `<html>.",
-    "Troubleshooting: if everything is unstyled, import `@javui/ui/tokens.css` and keep the Tailwind order `tailwindcss`, `tokens.css`, `tailwind.css`. If HTML has no `class` attributes, remove any Tailwind loader applied to every `*.css` (such as `@tailwindcss/turbopack`) and keep `@tailwindcss/postcss`.",
+    "Troubleshooting: if everything is unstyled, import `@sireui/ui/tokens.css` and keep the Tailwind order `tailwindcss`, `tokens.css`, `tailwind.css`. If HTML has no `class` attributes, remove any Tailwind loader applied to every `*.css` (such as `@tailwindcss/turbopack`) and keep `@tailwindcss/postcss`.",
     "Troubleshooting: mount `<Toast>` in `app/providers.tsx` for `useToastManager must be used within <Toast.Provider>`. Keep `LinkProvider` inside a `\"use client\"` file when passing `next/link`. Install `shiki` if using `CodeBlock`."
   ],
   "$touchTargets": "Every interactive control must have a hit area of at least 44px on touch devices (pointer: coarse) and at least 24px otherwise. Use the shared mechanism; never enlarge the visible control for this.",
@@ -55,7 +55,7 @@
     "a11y": "Always underlined so it does not rely on color (the underline gets stronger on hover). Use `target=\"_blank\"` only with `rel=\"noopener noreferrer\"`.",
     "setup": {
       "description": "Mount `<LinkProvider>` once inside a `\"use client\"` file near the app root; never inside a `<Link>`. Every library link then uses your router (`next/link`). Without it links render as plain `a` elements.",
-      "code": "\"use client\";\nimport NextLink from \"next/link\";\nimport { LinkProvider } from \"@javui/ui\";\n\nexport function Providers({ children }) {\n  return <LinkProvider component={NextLink}>{children}</LinkProvider>;\n}"
+      "code": "\"use client\";\nimport NextLink from \"next/link\";\nimport { LinkProvider } from \"@sireui/ui\";\n\nexport function Providers({ children }) {\n  return <LinkProvider component={NextLink}>{children}</LinkProvider>;\n}"
     },
     "choosing": [
       "Navigating to another page or resource: use `Link`, inline in text or with `standalone`.",
@@ -87,19 +87,6 @@
       "Styling a badge like a button when it acts as one: use Button."
     ],
     "a11y": "Meaning must be in the text; the variant only reinforces it. A badge rendered as a link keeps the link's own accessible name."
-  },
-  "Box": {
-    "category": "layout",
-    "base": "own",
-    "renders": "div (or `as`) with token-based inset, optional border and semantic surface",
-    "composition": "Use `size` (`default`, `sm`, `xs`, `xxs`), `surface` (`none`, `card`, `sunken`, `highlight`) and `bordered` to define a content region.",
-    "whenToUse": "A bordered or recessed content area that is not a full Card and does not need Card parts.",
-    "avoid": [
-      "Nesting cards inside cards.",
-      "Using Box as a replacement for Stack or Grid.",
-      "Using arbitrary backgrounds instead of semantic surfaces."
-    ],
-    "a11y": "The default element is a neutral div; choose `as` when the region has section or landmark semantics."
   },
   "Container": {
     "category": "layout",
@@ -462,7 +449,7 @@
     "a11y": "Shows on hover and keyboard focus, hides on Escape. The trigger needs aria-label when it has no text.",
     "setup": {
       "description": "Mount `<TooltipProvider>` once near the app root; never inside a `<Tooltip>`. It shares one open delay (600 ms by default), so moving between tooltips opens the next one instantly.",
-      "code": "import { TooltipProvider } from \"@javui/ui\";\n\nexport function Providers({ children }) {\n  return <TooltipProvider delay={600}>{children}</TooltipProvider>;\n}"
+      "code": "import { TooltipProvider } from \"@sireui/ui\";\n\nexport function Providers({ children }) {\n  return <TooltipProvider delay={600}>{children}</TooltipProvider>;\n}"
     }
   },
   "TooltipProvider": {
@@ -711,25 +698,13 @@
     "a11y": "Live-region announcements, F6 to reach toasts, pause on hover and focus. The dismiss button is labelled. The type is never the only signal: write it in the title.",
     "setup": {
       "description": "Mount `<Toast>` once in your root layout, inside `Providers`. It renders the stack of toasts and provides the manager, so `useToast()` works anywhere below it.",
-      "code": "import { Toast } from \"@javui/ui\";\n\nexport function Providers({ children }) {\n  return <Toast>{children}</Toast>;\n}"
+      "code": "import { Toast } from \"@sireui/ui\";\n\nexport function Providers({ children }) {\n  return <Toast>{children}</Toast>;\n}"
     },
     "reference": {
       "label": "Base UI Toast documentation",
       "url": "https://base-ui.com/react/components/toast",
       "description": "for details about manager options, stacking, swipe dismissal, and the primitive API."
     }
-  },
-  "useControllableState": {
-    "category": "utility",
-    "base": "own",
-    "renders": "no element; returns the current value and a setter",
-    "composition": "Use for controlled/uncontrolled component state. Pass `value`, `defaultValue` and optional `onChange`; domain-specific guards stay in the component.",
-    "whenToUse": "Interactive components that support both controlled and uncontrolled state.",
-    "avoid": [
-      "Using it for state that has no controlled API.",
-      "Putting accessibility or domain-specific close/validation rules inside the generic hook."
-    ],
-    "a11y": "The hook renders no DOM and does not replace component-level accessibility behavior."
   },
   "useToast": {
     "category": "feedback",
@@ -825,6 +800,7 @@
   "CodeBlock": {
     "category": "typography",
     "base": "own",
+    "callout": "Syntax highlighting requires `shiki` (^4.5.0) as an optional peer dependency. Without it, `CodeBlock` falls back to plain text.",
     "renders": "server component that highlights with Shiki, wrapped around a client view with an icon-only copy button, optional tabs and a focusable region",
     "composition": "Pass `code` and a `language`. `tone` is `default`, `brand`, `success` or `danger`; `highlight={false}` shows plain text; `highlightLines` marks lines from 1; `lineNumbers` shows decorative line numbers. For alternatives, pass `tabs` instead of `code`.",
     "whenToUse": "Showing code or commands the user will copy.",
@@ -890,18 +866,6 @@
     "whenToUse": "The description or value paired with a term.",
     "avoid": ["Using it outside a description list."],
     "a11y": "Native description semantics."
-  },
-  "NameValueList": {
-    "category": "patterns",
-    "base": "own",
-    "renders": "dl with generated dt/dd pairs",
-    "composition": "Pass `items` with `label` and `value`, then choose `layout` (`stacked`, `inline` or `horizontal`).",
-    "whenToUse": "Data-driven name/value pairs where a semantic description list is appropriate.",
-    "avoid": [
-      "Using it when each value needs custom structural markup; use DescriptionList directly.",
-      "Using it for tabular data; use Table."
-    ],
-    "a11y": "Renders native description-list semantics for every item."
   },
   "EmptyState": {
     "category": "feedback",

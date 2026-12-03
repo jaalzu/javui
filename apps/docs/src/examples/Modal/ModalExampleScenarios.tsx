@@ -11,7 +11,7 @@ import {
   ModalTrigger,
   Stack,
   Text,
-} from "@javui/ui";
+} from "@sireui/ui";
 
 /** A form protected by onBeforeClose: leaving with unsaved changes opens a nested confirmation. */
 export function ModalFormExample() {

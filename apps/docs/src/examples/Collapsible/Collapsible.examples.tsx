@@ -7,7 +7,7 @@ import {
   CollapsibleTrigger,
   Stack,
   Text,
-} from "@javui/ui";
+} from "@sireui/ui";
 import {
   defineHero,
   ex,

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import manifest from "../../../../../public/agent/manifest.json";
-import { Alert, Heading, Link, Skeleton, Stack } from "@javui/ui";
-import { CodeBlock } from "@javui/ui/server";
+import { Alert, Heading, Link, Skeleton, Stack } from "@sireui/ui";
+import { CodeBlock } from "@sireui/ui/server";
 import { Examples, Preview } from "@/app/_examples/Examples";
 import { DocPage } from "@/app/docs/_page/DocPage";
 import { PackageManagerCode } from "@/app/docs/_page/PackageManagerCode";
@@ -64,7 +64,7 @@ const usageSnippets: Record<string, string> = {
   <Button>Save</Button>
   <Button>Publish</Button>
 </ButtonGroup>`,
-  Toast: `import { useToast } from "@javui/ui";
+  Toast: `import { useToast } from "@sireui/ui";
 
 function SaveButton() {
   const { show } = useToast();
@@ -119,7 +119,7 @@ async function ComponentContent({ params }: ComponentPageProps) {
       <Preview name={c.name} />
 
       <Heading as="h2" size={6}>Installation</Heading>
-      <PackageManagerCode npm="npm install ui-lib" label="Install" />
+      <PackageManagerCode npm="npm install @sireui/ui @base-ui/react" label="Install" />
 
       {c.setup ? (
         <>

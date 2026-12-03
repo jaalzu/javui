@@ -1,4 +1,4 @@
-import { Pagination, Stack } from "@javui/ui";
+import { Pagination, Stack } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 export const hero = defineHero(

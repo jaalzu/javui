@@ -1,5 +1,5 @@
 "use client";
-import { Button, Menu, Modal, ModalClose, ModalContent, ModalTrigger, Popover, PopoverContent, PopoverTrigger, Sheet, Stack, Text, Tooltip } from "@javui/ui";
+import { Button, Menu, Modal, ModalClose, ModalContent, ModalTrigger, Popover, PopoverContent, PopoverTrigger, Sheet, Stack, Text, Tooltip } from "@sireui/ui";
 export function OverlayShowcase() { return <Stack direction="row" gap="3" wrap align="center">
   <Modal><ModalTrigger>Open dialog</ModalTrigger><ModalContent title="Confirmación" closeLabel="Cerrar diálogo" actions={<ModalClose>Cerrar</ModalClose>}>¿Quieres continuar?</ModalContent></Modal>
   <Modal role="alertdialog" color="critical" description="Esta acción no se puede deshacer."><ModalTrigger variant="danger">Eliminar</ModalTrigger><ModalContent title="¿Eliminar proyecto?" closeLabel="Cerrar confirmación" actions={<><ModalClose>Cancelar</ModalClose><ModalClose variant="danger">Eliminar</ModalClose></>}/></Modal>

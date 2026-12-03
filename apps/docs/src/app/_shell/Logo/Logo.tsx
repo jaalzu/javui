@@ -8,7 +8,7 @@ type LogoImageProps = Omit<
 >;
 
 /**
- * Isotipo de la marca. Es el único logotipo del header (sin el texto "JAVUI").
+ * Isotipo de la marca. Es el único logotipo del header (sin el texto "SIREUI").
  */
 export function Mark({ className, ...props }: LogoImageProps) {
   const cls = [styles.mark, className].filter(Boolean).join(" ");

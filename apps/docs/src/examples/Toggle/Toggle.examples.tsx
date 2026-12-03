@@ -1,5 +1,5 @@
 import { FloppyDiskIcon, TextBIcon, TextItalicIcon } from "@/icons";
-import { Stack, Toggle } from "@javui/ui";
+import { Stack, Toggle } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 export const hero = defineHero(

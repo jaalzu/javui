@@ -17,9 +17,9 @@ import {
   Stack,
   Table,
   Text
-} from "@javui/ui";
+} from "@sireui/ui";
 import { SparkleIcon } from "@/icons";
-import { CodeBlock } from "@javui/ui/server";
+import { CodeBlock } from "@sireui/ui/server";
 import { defineHero, ex, type Example } from "@/docs/example";
 import { CardSizeExample } from "./CardSizeExample";
 import styles from "./Card.examples.module.css";

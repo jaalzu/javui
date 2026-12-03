@@ -1,4 +1,4 @@
-import { Button, Link, Separator, Tooltip } from "@javui/ui";
+import { Button, Link, Separator, Tooltip } from "@sireui/ui";
 import {
   componentLinks,
   componentsIndex,

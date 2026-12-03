@@ -19,7 +19,6 @@ import {
   CollapsibleTrigger,
   Combobox,
   Container,
-  Box,
   DescriptionList,
   DescriptionListDetails,
   DescriptionListTerm,
@@ -35,9 +34,9 @@ import {
   Progress,
   Stack,
   Text
-} from "@javui/ui";
+} from "@sireui/ui";
 import { CheckIcon } from "@/icons";
-import { CodeBlock } from "@javui/ui/server";
+import { CodeBlock } from "@sireui/ui/server";
 import styles from "./ui-test.module.css";
 
 export const metadata: Metadata = {
@@ -181,28 +180,28 @@ export default function UiTestPage() {
 
             <Container size="xl" gutter="0">
               <Grid columns={{ base: 1, md: 3 }} gap="4">
-                <Box surface="card" size="sm">
+                <Card>
                   <Stack gap="2">
                     <Text variant="caption" tone="muted">Components</Text>
                     <Heading as="h3" size={5}>52</Heading>
                     <Text variant="body" size="sm" tone="muted">Documented building blocks available to the team.</Text>
                   </Stack>
-                </Box>
-                <Box surface="highlight" size="sm">
+                </Card>
+                <Card>
                   <Stack gap="2">
                     <Text variant="caption" tone="muted">Coverage</Text>
                     <Heading as="h3" size={5}>94%</Heading>
                     <Text variant="body" size="sm" tone="muted">Stories and accessibility checks passing.</Text>
                   </Stack>
-                </Box>
-                <Box surface="card" size="sm">
+                </Card>
+                <Card>
                   <DescriptionList layout="stacked">
                     <DescriptionListTerm>Current release</DescriptionListTerm>
                     <DescriptionListDetails>v1.4.0 · Ready for review</DescriptionListDetails>
                     <DescriptionListTerm>Next focus</DescriptionListTerm>
                     <DescriptionListDetails>Responsive utilities and patterns</DescriptionListDetails>
                   </DescriptionList>
-                </Box>
+                </Card>
               </Grid>
             </Container>
           </section>

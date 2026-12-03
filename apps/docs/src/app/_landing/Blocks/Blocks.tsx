@@ -31,7 +31,7 @@ import {
   TableRow,
   Text,
   VisuallyHidden,
-} from "@javui/ui";
+} from "@sireui/ui";
 import {
   ChartBarIcon,
   CheckIcon,
@@ -168,8 +168,12 @@ function Controls() {
         />
         <div className={styles.buttonRow}>
           <Button size="sm">Primary</Button>
-          <Button size="sm" variant="secondary">Secondary</Button>
-          <Button size="sm" variant="outline">Outline</Button>
+          <Button size="sm" variant="secondary">
+            Secondary
+          </Button>
+          <Button size="sm" variant="outline">
+            Outline
+          </Button>
         </div>
         <div className={styles.controlExamples}>
           <Input
@@ -340,7 +344,10 @@ function SavingsTargets() {
             </Text>
             <span className={styles.goalTotal}>{g.target}</span>
             <div className={styles.goalTrack} aria-hidden="true">
-              <span className={styles.goalFill} style={{ width: `${g.pct}%` }} />
+              <span
+                className={styles.goalFill}
+                style={{ width: `${g.pct}%` }}
+              />
             </div>
             <div className={styles.goalHead}>
               <Text variant="caption" size="lg" tone="muted">
@@ -475,9 +482,15 @@ function Dividends() {
                 {shares}
               </Text>
             </span>
-            <span className={styles.miniChart} aria-label={`${name} dividend trend`}>
+            <span
+              className={styles.miniChart}
+              aria-label={`${name} dividend trend`}
+            >
               {points.map((point, index) => (
-                <span key={`${name}-${index}`} style={{ height: `${point}%` }} />
+                <span
+                  key={`${name}-${index}`}
+                  style={{ height: `${point}%` }}
+                />
               ))}
             </span>
           </li>
@@ -606,7 +619,9 @@ function Usage() {
             </Text>
             <Text variant="caption" size="lg" weight="medium">
               {pct.replace("%", "")}
-              <Text as="span" variant="caption" size="lg" tone="subtle">%</Text>
+              <Text as="span" variant="caption" size="lg" tone="subtle">
+                %
+              </Text>
             </Text>
           </div>
         ))}
@@ -621,7 +636,7 @@ function SignIn() {
   return (
     <Block
       id="blk-signin"
-      title="Log in to JavUI"
+      title="Log in to SireUI"
       titleClassName={styles.signInTitle}
       beforeHeader={<Mark className={styles.signInLogo} />}
     >

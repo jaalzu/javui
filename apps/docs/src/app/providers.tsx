@@ -3,7 +3,7 @@
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import NextLink from "next/link";
-import { LinkProvider, Toast, TooltipProvider } from "@javui/ui";
+import { LinkProvider, Toast, TooltipProvider } from "@sireui/ui";
 
 /**
  * App-level providers. next-themes sets data-theme="light|dark" on <html> before first paint

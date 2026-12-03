@@ -1,8 +1,8 @@
 // Single dev entry point for the docs app.
 //
-//   bun run dev       -> source mode: docs resolve @javui/ui from packages/ui/src,
+//   bun run dev       -> source mode: docs resolve @sireui/ui from packages/ui/src,
 //                        and token JSON edits regenerate tokens.css on the fly.
-//   bun run dev:dist  -> build @javui/ui once and run docs against dist (production parity;
+//   bun run dev:dist  -> build @sireui/ui once and run docs against dist (production parity;
 //                        @layer wrapping only exists in dist).
 //
 // Run from the repo root or from apps/docs (`bun run dev` inside the package).
@@ -23,7 +23,7 @@ const run = (args, cwd = root) =>
     shell: process.platform === "win32",
   });
 
-const buildTokens = () => run(["run", "--filter", "@javui/ui", "tokens"]);
+const buildTokens = () => run(["run", "--filter", "@sireui/ui", "tokens"]);
 const newestJson = () =>
   Math.max(
     ...readdirSync(tokensDir)
@@ -32,8 +32,8 @@ const newestJson = () =>
   );
 
 if (distMode) {
-  console.log("[dev] building @javui/ui for dist mode");
-  const build = run(["run", "--filter", "@javui/ui", "build"]);
+  console.log("[dev] building @sireui/ui for dist mode");
+  const build = run(["run", "--filter", "@sireui/ui", "build"]);
   if (build.status !== 0) process.exit(build.status ?? 1);
 } else if (!existsSync(tokensCss) || statSync(tokensCss).mtimeMs < newestJson()) {
   const result = buildTokens();
@@ -59,7 +59,7 @@ const next = spawn("bun", ["x", "next", "dev"], {
   shell: process.platform === "win32",
   env: {
     ...process.env,
-    JAVUI_SOURCE: distMode ? "0" : (process.env.JAVUI_SOURCE ?? "1"),
+    SIREUI_SOURCE: distMode ? "0" : (process.env.SIREUI_SOURCE ?? "1"),
   },
 });
 

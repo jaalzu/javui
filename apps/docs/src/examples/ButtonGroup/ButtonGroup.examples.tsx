@@ -10,7 +10,7 @@ import {
   PopoverTrigger,
   Select,
   Textarea,
-} from "@javui/ui";
+} from "@sireui/ui";
 import { ArrowRightIcon, CaretDownIcon, MinusIcon, PlusIcon, PulseIcon, SparkleIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 import { ButtonGroupActionsExample } from "./ButtonGroupActionsExample";

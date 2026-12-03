@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import { Heading, Tabs, Text } from "@javui/ui";
-import type { HeadingSize } from "@javui/ui";
+import { Heading, Tabs, Text } from "@sireui/ui";
+import type { HeadingSize } from "@sireui/ui";
 import { DocPage } from "@/app/docs/_page/DocPage";
 import s from "./typography.module.css";
 

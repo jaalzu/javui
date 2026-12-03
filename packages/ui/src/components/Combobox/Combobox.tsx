@@ -120,7 +120,15 @@ function ComboboxList({ items }: { items: ComboboxOption[] }) {
   );
 }
 
-/** Searchable single- or multi-choice field. Labels come from `Field`. */
+/**
+ * Searchable single- or multi-choice field. Labels come from `Field`.
+ * @example
+ * ```tsx
+ * <Field label="Assignee">
+ *   <Combobox items={[{ value: "ada", label: "Ada Lovelace" }]} placeholder="Select a person" />
+ * </Field>
+ * ```
+ */
 export function Combobox(props: ComboboxProps) {
   const {
     items,

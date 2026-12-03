@@ -20,7 +20,7 @@ const eslintConfig = defineConfig([
         "error",
         {
           patterns: [
-            { group: ["@/*", "next", "next/*", "next-themes", "server-only"], message: "JavUI library code must not depend on app aliases, Next.js, next-themes, or server-only." },
+            { group: ["@/*", "next", "next/*", "next-themes", "server-only"], message: "SireUI library code must not depend on app aliases, Next.js, next-themes, or server-only." },
           ],
         },
       ],

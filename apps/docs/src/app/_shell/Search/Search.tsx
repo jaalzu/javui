@@ -13,7 +13,7 @@ import {
   useState,
   useSyncExternalStore,
   } from "react";
-import { Button, Kbd, VisuallyHidden } from "@javui/ui";
+import { Button, Kbd, VisuallyHidden } from "@sireui/ui";
 import { ArrowDownIcon, ArrowUpIcon, CodeIcon, FileTextIcon, LayoutIcon, MagnifyingGlassIcon, PuzzlePieceIcon, XIcon } from "@/icons";
 import styles from "./Search.module.css";
 

@@ -1,4 +1,4 @@
-import { Button, Field, Input, Sheet, Stack, Text } from "@javui/ui";
+import { Button, Field, Input, Sheet, Stack, Text } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 export const hero = defineHero(

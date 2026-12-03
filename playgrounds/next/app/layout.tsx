@@ -1,4 +1,4 @@
-import "@javui/ui/tokens.css";
+import "@sireui/ui/tokens.css";
 import "./consumer.css";
 // Minimal consumer pattern: tokens only. Page styles and font choices belong to the app.
 import "@fontsource-variable/inter/wght.css";

@@ -11,7 +11,7 @@ import {
   InputGroupText,
   Select,
   Stack,
-} from "@javui/ui";
+} from "@sireui/ui";
 import { InfoIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Input.examples.module.css";

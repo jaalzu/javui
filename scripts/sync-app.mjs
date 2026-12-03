@@ -1,8 +1,8 @@
-// Build @javui/ui, pack it, and install the tarball into a consumer app.
+// Build @sireui/ui, pack it, and install the tarball into a consumer app.
 //
 //   bun run sync:app                 -> ~/Desktop/app-x
 //   bun run sync:app -- ../my-app    -> explicit path
-//   JAVUI_APP=../my-app bun run sync:app
+//   SIREUI_APP=../my-app bun run sync:app
 //
 // Copies the tarball to <APP>/vendor with a unique timestamped name, runs
 // `bun add ./vendor/<name>`, removes <APP>/.next and keeps only the newest .tgz.
@@ -28,21 +28,21 @@ const run = (args, cwd, capture = false) => {
 };
 
 const arg = process.argv.slice(2).find((value) => !value.startsWith("-"));
-const app = resolve(arg ?? process.env.JAVUI_APP ?? join(homedir(), "Desktop", "app-x"));
+const app = resolve(arg ?? process.env.SIREUI_APP ?? join(homedir(), "Desktop", "app-x"));
 
 if (!existsSync(join(app, "package.json"))) {
   console.error(
     `[sync:app] App not found: ${app}\n` +
-      `Pass a path (bun run sync:app -- ../app-x) or set JAVUI_APP.`,
+      `Pass a path (bun run sync:app -- ../app-x) or set SIREUI_APP.`,
   );
   process.exit(1);
 }
 
 console.log(`[sync:app] app: ${app}`);
-console.log("[sync:app] building @javui/ui");
-run(["run", "--filter", "@javui/ui", "build"], root);
+console.log("[sync:app] building @sireui/ui");
+run(["run", "--filter", "@sireui/ui", "build"], root);
 
-const temp = mkdtempSync(join(tmpdir(), "javui-pack-"));
+const temp = mkdtempSync(join(tmpdir(), "sireui-pack-"));
 console.log("[sync:app] packing");
 run(["pm", "pack", "--destination", temp], ui);
 const packed = readdirSync(temp).find((name) => name.endsWith(".tgz"));
@@ -53,7 +53,7 @@ if (!packed) {
 
 const version = JSON.parse(readFileSync(join(ui, "package.json"), "utf8")).version;
 const stamp = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
-const name = `javui-ui-${version}-${stamp}.tgz`;
+const name = `sireui-ui-${version}-${stamp}.tgz`;
 const vendor = join(app, "vendor");
 cpSync(join(temp, packed), join(vendor, name), { recursive: true, force: true });
 rmSync(temp, { recursive: true, force: true });

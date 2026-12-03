@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { Button, Select } from "@javui/ui";
+import { Button, Select } from "@sireui/ui";
 import { cx } from "@/utils/cx";
 import { BREAKPOINTS, breakpointFor, type BreakpointName } from "./breakpoints";
 import styles from "./playground.module.css";

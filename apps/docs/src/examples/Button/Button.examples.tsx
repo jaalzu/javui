@@ -1,7 +1,7 @@
 import {
   Button,
   Stack
-} from "@javui/ui";
+} from "@sireui/ui";
 import { ArrowRightIcon, CheckIcon, FloppyDiskIcon, PlusIcon, ProhibitIcon, SkipForwardIcon, SparkleIcon, TrashIcon, XIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 

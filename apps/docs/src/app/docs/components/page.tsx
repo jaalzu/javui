@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Link } from "@javui/ui";
+import { Link } from "@sireui/ui";
 import lists from "../_page/DocLists.module.css";
 import { DocPage } from "@/app/docs/_page/DocPage";
 import { componentLinks } from "@/app/docs/_layout/nav";

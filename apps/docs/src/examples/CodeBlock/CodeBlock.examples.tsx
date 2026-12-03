@@ -1,14 +1,14 @@
-import { CodeBlock } from "@javui/ui/server";
+import { CodeBlock } from "@sireui/ui/server";
 import { defineHero, ex, type Example } from "@/docs/example";
 
-const heroCode = `<CodeBlock language="tsx" label="Example" lineNumbers code={'import { Button } from "@javui/ui";\\n\\n<Button>Save</Button>'} />`;
+const heroCode = `<CodeBlock language="tsx" label="Example" lineNumbers code={'import { Button } from "@sireui/ui";\\n\\n<Button>Save</Button>'} />`;
 export const hero = defineHero(
   heroCode,
   <CodeBlock
     language="tsx"
     label="Example"
     lineNumbers
-    code={'import { Button } from "@javui/ui";\n\n<Button>Save</Button>'}
+    code={'import { Button } from "@sireui/ui";\n\n<Button>Save</Button>'}
   />,
 );
 

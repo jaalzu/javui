@@ -1,4 +1,4 @@
-import { Field, Stack, Textarea } from "@javui/ui";
+import { Field, Stack, Textarea } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 export const hero = defineHero(

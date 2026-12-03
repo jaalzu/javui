@@ -380,8 +380,9 @@
 }
 
 .repoActions {
-  flex: 0 0 auto;
-  gap: var(--space-3);
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
 }
 
 .repoTable {

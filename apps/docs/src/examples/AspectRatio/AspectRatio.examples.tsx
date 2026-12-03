@@ -1,4 +1,4 @@
-import { AspectRatio, Grid } from "@javui/ui";
+import { AspectRatio, Grid } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./AspectRatio.examples.module.css";
 

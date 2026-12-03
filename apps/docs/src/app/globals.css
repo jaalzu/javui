@@ -1,4 +1,4 @@
-@import "@javui/ui/tokens.css";
+@import "@sireui/ui/tokens.css";
 
 :root {
   --header-height: 3.8625rem; /* 61.8px: 3.55rem + 5px */

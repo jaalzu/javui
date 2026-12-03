@@ -2,7 +2,7 @@ import {
   Combobox,
   Field,
   Stack
-} from "@javui/ui";
+} from "@sireui/ui";
 import { MagnifyingGlassIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Combobox.examples.module.css";
@@ -11,7 +11,7 @@ const timezones = ["Europe/London", "Europe/Prague", "America/New_York", "Americ
 const people = [{ value: "ada", label: "Ada Lovelace" }, { value: "alan", label: "Alan Turing" }, { value: "grace", label: "Grace Hopper" }];
 
 export const hero = defineHero(
-  `import { Combobox, Field } from "@javui/ui";
+  `import { Combobox, Field } from "@sireui/ui";
 
 const timezones = ["Europe/London", "Europe/Prague", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney"].map((value) => ({ value, label: value }));
 

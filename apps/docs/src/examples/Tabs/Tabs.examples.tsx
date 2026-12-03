@@ -1,5 +1,5 @@
 import { GearIcon, ChartLineIcon } from "@/icons";
-import { Stack, Tabs, Text, type TabsProps } from "@javui/ui";
+import { Stack, Tabs, Text, type TabsProps } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Tabs.examples.module.css";
 

@@ -1,4 +1,4 @@
-import { CodeBlock } from "@javui/ui/server";
+import { CodeBlock } from "@sireui/ui/server";
 import { CaretDownIcon } from "@/icons";
 import { CopyExampleCode } from "./CopyExampleCode";
 import styles from "./Examples.module.css";

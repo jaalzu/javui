@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button, Field, Input, Stack } from "@javui/ui";
+import { Button, Field, Input, Stack } from "@sireui/ui";
 
 /**
  * Validation example moved from the removed Usage page: errors appear on blur or submit, never on

@@ -1,5 +1,5 @@
 import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from "@/icons";
-import { Stack, ToggleGroup, ToggleGroupItem } from "@javui/ui";
+import { Stack, ToggleGroup, ToggleGroupItem } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import { ToggleGroupFontWeightExample } from "./ToggleGroupFontWeightExample";
 

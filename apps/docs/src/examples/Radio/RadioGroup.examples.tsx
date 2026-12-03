@@ -1,4 +1,4 @@
-import { FieldSet, Radio, RadioGroup, Stack, VisuallyHidden } from "@javui/ui";
+import { FieldSet, Radio, RadioGroup, Stack, VisuallyHidden } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 const hiddenLegend = (text: string) => <VisuallyHidden>{text}</VisuallyHidden>;

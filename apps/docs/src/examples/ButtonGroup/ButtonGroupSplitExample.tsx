@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ButtonGroup, ButtonGroupSeparator, Menu } from "@javui/ui";
+import { Button, ButtonGroup, ButtonGroupSeparator, Menu } from "@sireui/ui";
 import { CaretDownIcon, CopyIcon } from "@/icons";
 
 const items = [

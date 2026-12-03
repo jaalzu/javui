@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heading, Table } from "@javui/ui";
+import { Heading, Table } from "@sireui/ui";
 import { DocPage } from "@/app/docs/_page/DocPage";
 
 export const metadata: Metadata = { title: "Surfaces" };

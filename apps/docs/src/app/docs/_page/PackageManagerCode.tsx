@@ -1,4 +1,4 @@
-import { CodeBlock } from "@javui/ui/server";
+import { CodeBlock } from "@sireui/ui/server";
 import {
   PACKAGE_MANAGERS,
   translatePackageCommand,

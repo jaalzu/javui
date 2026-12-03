@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heading, Link, Text } from "@javui/ui";
+import { Heading, Link, Text } from "@sireui/ui";
 import { DocPage } from "@/app/docs/_page/DocPage";
 
 export const metadata: Metadata = { title: "Layout & Utilities" };

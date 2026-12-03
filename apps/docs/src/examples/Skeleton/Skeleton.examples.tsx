@@ -7,7 +7,7 @@ import {
   Stack,
   Table,
   VisuallyHidden,
-} from "@javui/ui";
+} from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import styles from "./Skeleton.examples.module.css";
 

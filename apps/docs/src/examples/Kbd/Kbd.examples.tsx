@@ -1,4 +1,4 @@
-import { Button, Kbd, Stack, Text, Tooltip, TooltipProvider } from "@javui/ui";
+import { Button, Kbd, Stack, Text, Tooltip, TooltipProvider } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 export const hero = defineHero(

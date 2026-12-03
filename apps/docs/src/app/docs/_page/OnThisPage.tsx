@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Popover } from "@base-ui/react/popover";
-import { Link } from "@javui/ui";
+import { Link } from "@sireui/ui";
 import touchTarget from "./touchTarget.module.css";
 import layout from "../_layout/DocsLayout.module.css";
 import styles from "./OnThisPage.module.css";

@@ -31,7 +31,7 @@ import {
   Textarea,
   Toast,
   useToast,
-} from "@javui/ui";
+} from "@sireui/ui";
 import type { FormEvent } from "react";
 
 const countries = [

@@ -2,7 +2,7 @@ import {
   Button,
   EmptyState,
   Stack
-} from "@javui/ui";
+} from "@sireui/ui";
 import { ChartLineIcon } from "@/icons";
 import { defineHero, ex, type Example } from "@/docs/example";
 

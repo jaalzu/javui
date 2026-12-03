@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ButtonGroup, Menu } from "@javui/ui";
+import { Button, ButtonGroup, Menu } from "@sireui/ui";
 import { ArrowRightIcon, DotsThreeIcon } from "@/icons";
 import styles from "./ButtonGroup.examples.module.css";
 

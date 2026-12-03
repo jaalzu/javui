@@ -1,4 +1,4 @@
-import { Alert, Avatar, AvatarGroup, Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, DescriptionList, DescriptionListDetails, DescriptionListTerm, Grid, Heading, Progress, Separator, Stack, Tabs, Text } from "@javui/ui";
+import { Alert, Avatar, AvatarGroup, Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, DescriptionList, DescriptionListDetails, DescriptionListTerm, Grid, Heading, Progress, Separator, Stack, Tabs, Text } from "@sireui/ui";
 
 const metrics = [
   { label: "Usuarios activos", value: "1,284", change: "+12.8%", detail: "vs. período anterior", tone: "success" as const },

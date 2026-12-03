@@ -1,4 +1,4 @@
-import { Field, Select, Stack } from "@javui/ui";
+import { Field, Select, Stack } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 
 const countries = [

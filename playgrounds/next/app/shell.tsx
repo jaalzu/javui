@@ -1,6 +1,6 @@
 "use client";
 
-import { Breadcrumb, Button, Container, Link, Separator, Stack, Text } from "@javui/ui";
+import { Breadcrumb, Button, Container, Link, Separator, Stack, Text } from "@sireui/ui";
 import { Sun } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
@@ -20,7 +20,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Container as="main" size="xl" gutter={{ base: "4", md: "6" }} style={{ paddingBlock: "var(--space-6)" }}>
         <Stack gap="5">
           <Stack direction="row" gap="3" wrap align="center" justify="between">
-            <Text weight="medium">JavUI consumer</Text>
+            <Text weight="medium">SireUI consumer</Text>
             <Stack direction="row" gap="3" wrap align="center">
               {links.map(([href, label]) => <Link key={href} href={href} standalone>{label}</Link>)}
               <Button size="sm" variant="secondary" startIcon={<Sun size={16} strokeWidth={2} />} onClick={() => setDark((value) => !value)}>{dark ? "Tema claro" : "Tema oscuro"}</Button>

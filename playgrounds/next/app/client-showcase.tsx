@@ -9,7 +9,7 @@ import {
   ModalContent,
   ModalTrigger,
   Select,
-} from "@javui/ui";
+} from "@sireui/ui";
 
 export default function ClientShowcase() {
   return (

@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import * as ui from "@javui/ui";
+import * as ui from "@sireui/ui";
 
 const manifest = JSON.parse(await readFile(resolve(import.meta.dirname, "../../../packages/ui/agent/manifest.json"), "utf8"));
 const SERVER_ONLY = new Set(["CodeBlock"]);
 const serverTypes = await readFile(
-  resolve(import.meta.dirname, "../node_modules/@javui/ui/dist/server.d.ts"),
+  resolve(import.meta.dirname, "../node_modules/@sireui/ui/dist/server.d.ts"),
   "utf8",
 );
 const isServerExported = (name) =>
@@ -16,8 +16,8 @@ const missing = manifest.components
   .filter((name) => !SERVER_ONLY.has(name) && !(name in ui));
 const missingServerOnly = [...SERVER_ONLY].filter((name) => !isServerExported(name));
 
-if (missing.length) throw new Error(`Missing @javui/ui exports: ${missing.join(", ")}`);
+if (missing.length) throw new Error(`Missing @sireui/ui exports: ${missing.join(", ")}`);
 if (missingServerOnly.length) {
-  throw new Error(`Missing @javui/ui/server exports: ${missingServerOnly.join(", ")}`);
+  throw new Error(`Missing @sireui/ui/server exports: ${missingServerOnly.join(", ")}`);
 }
 console.log(`check-exports OK (${manifest.components.length} components)`);

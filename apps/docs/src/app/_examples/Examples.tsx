@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Heading
-} from "@javui/ui";
+} from "@sireui/ui";
 import { ExampleCode } from "./ExampleCode";
 import type { Example, Hero, StageHeight } from "@/docs/example";
 import manifest from "../../../public/agent/manifest.json";
@@ -41,7 +41,7 @@ function codeWithImport(name: string, code: string) {
   const iconImports = used.filter((value) => value.endsWith("Icon"));
   const usedComponents = used.filter((value) => !value.endsWith("Icon"));
   return [
-    usedComponents.length ? `import { ${usedComponents.join(", ")} } from "@javui/ui";` : "",
+    usedComponents.length ? `import { ${usedComponents.join(", ")} } from "@sireui/ui";` : "",
     iconImports.length ? `import { ${iconImports.join(", ")} } from "@/icons";` : "",
     code,
   ].filter(Boolean).join("\n\n");
@@ -74,7 +74,6 @@ const loaders: Record<string, () => Promise<ExamplesModule>> = {
   Breadcrumb: () => import("@/examples/Breadcrumb/Breadcrumb.examples"),
   Button: () => import("@/examples/Button/Button.examples"),
   ButtonGroup: () => import("@/examples/ButtonGroup/ButtonGroup.examples"),
-  Box: () => import("@/examples/Box/Box.examples"),
   DescriptionList: () => import("@/examples/DescriptionList/DescriptionList.examples"),
   Card: () => import("@/examples/Card/Card.examples"),
   Container: () => import("@/examples/Container/Container.examples"),
@@ -95,7 +94,6 @@ const loaders: Record<string, () => Promise<ExamplesModule>> = {
   Link: () => import("@/examples/Link/Link.examples"),
   Menu: () => import("@/examples/Menu/Menu.examples"),
   Modal: () => import("@/examples/Modal/Modal.examples"),
-  NameValueList: () => import("@/examples/NameValueList/NameValueList.examples"),
   Pagination: () => import("@/examples/Pagination/Pagination.examples"),
   Popover: () => import("@/examples/Popover/Popover.examples"),
   Progress: () => import("@/examples/Progress/Progress.examples"),

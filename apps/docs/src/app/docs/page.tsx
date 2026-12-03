@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Button, Heading, Stack } from "@javui/ui";
+import { Button, Heading, Stack } from "@sireui/ui";
 import { DocPage } from "@/app/docs/_page/DocPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Introduction · JavUI" },
+  title: { absolute: "Introduction · SireUI" },
 };
 
 export default function Introduction() {
@@ -13,7 +13,7 @@ export default function Introduction() {
       title="Introduction"
     >
       <p>
-        JavUI is a set of React components for Next.js, calm and accessible by
+        SireUI is a set of React components for Next.js, calm and accessible by
         default. It looks good without effort: soft surfaces, clear type,
         careful spacing and motion that stays out of the way, in both light and
         dark.
@@ -21,7 +21,7 @@ export default function Introduction() {
       <p>
         Every component works with the keyboard and screen readers. Behavior
         comes from Base UI, so focus and ARIA are already solved, and the visual
-        design is what JavUI adds on top.
+        design is what SireUI adds on top.
       </p>
       <p>
         To make it yours, change a few tokens (colors, radius, fonts) and every
@@ -51,7 +51,7 @@ export default function Introduction() {
         Status
       </Heading>
       <p>
-        JavUI is young. It is at version 0.x, built for the Next.js App Router,
+        SireUI is young. It is at version 0.x, built for the Next.js App Router,
         and the API may still change between minor versions. Read the changelog
         before updating.
       </p>

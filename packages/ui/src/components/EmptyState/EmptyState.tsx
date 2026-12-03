@@ -27,7 +27,17 @@ export type EmptyStateProps = {
 const titleSize = { md: 4, sm: 5, xs: 6 } as const;
 const descriptionSize = { md: "base", sm: "sm", xs: "sm" } as const;
 
-/** Explains why a region is empty and how to fill it. */
+/**
+ * Explains why a region is empty and how to fill it.
+ * @example
+ * ```tsx
+ * <EmptyState
+ *   title="No projects yet"
+ *   description="Create your first project to get started."
+ *   actions={<Button>New project</Button>}
+ * />
+ * ```
+ */
 export function EmptyState({ description, title, illustration, actions, size = "md", as = "h3", className, style }: EmptyStateProps) {
   const titleId = useId();
   const showIllustration = Boolean(illustration) && size !== "xs";

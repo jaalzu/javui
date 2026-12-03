@@ -10,7 +10,7 @@ import {
   Heading,
   Stack,
   Text,
-} from "@javui/ui";
+} from "@sireui/ui";
 import { cx } from "@/utils/cx";
 import { BreakpointProvider } from "./BreakpointProvider";
 import { ExpectedTable } from "./ExpectedTable";

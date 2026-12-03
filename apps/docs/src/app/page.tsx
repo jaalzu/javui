@@ -1,4 +1,4 @@
-import { Button, Heading, Link } from "@javui/ui";
+import { Button, Heading, Link } from "@sireui/ui";
 import { Blocks } from "@/app/_landing/Blocks/Blocks";
 import landing from "./_landing/landing.module.css";
 import shell from "./_shell/shell.module.css";

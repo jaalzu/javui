@@ -1,4 +1,4 @@
-import { Modal, ModalClose, ModalContent, ModalTrigger, Stack } from "@javui/ui";
+import { Modal, ModalClose, ModalContent, ModalTrigger, Stack } from "@sireui/ui";
 import { defineHero, ex, type Example } from "@/docs/example";
 import { ModalFormExample, ModalTermsExample } from "./ModalExampleScenarios";
 

@@ -11,7 +11,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   Stack,
-} from "@javui/ui";
+} from "@sireui/ui";
 import { QuestionIcon, SlidersIcon } from "@/icons";
 
 export function RenameTagExample() {

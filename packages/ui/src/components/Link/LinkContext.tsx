@@ -36,7 +36,7 @@ export function LinkProvider({ component, children }: LinkProviderProps) {
  *
  * @example
  * "use client";
- * import { useLinkComponent } from "@javui/ui";
+ * import { useLinkComponent } from "@sireui/ui";
  *
  * export function CardLink({ href, children }) {
  *   const LinkComponent = useLinkComponent();

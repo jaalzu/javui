@@ -12,6 +12,15 @@ const centeredExamples = new Set(["Alert", "Avatar", "Badge", "Breadcrumb", "But
 const constrainedExamples = new Set(["Input", "InputGroup", "InputOTP", "Textarea", "Select", "Combobox"]);
 const cardSurfaceExamples = new Set(["Table"]);
 
+function stageProps(name: string, item: Pick<Example, "align" | "stageHeight" | "maxWidth">) {
+  return {
+    center: item.align ? item.align === "center" : centeredExamples.has(name),
+    constrained: constrainedExamples.has(name),
+    stageHeight: item.stageHeight,
+    maxWidth: item.maxWidth,
+  };
+}
+
 type ImportEntry = { name: string; import: string };
 const manifestAny = manifest as unknown as {
   components: ImportEntry[];
@@ -48,11 +57,14 @@ function codeWithImport(name: string, code: string) {
 }
 
 /** A live preview with a collapsible "View code" underneath. Uses a native `details`, so it works without extra JavaScript. */
-export function ExampleFrame({ name, children, code, full = false, fixed = false, center = false, constrained = false, stageHeight }: { name: string; children: ReactNode; code?: string; full?: boolean; fixed?: boolean; center?: boolean; constrained?: boolean; stageHeight?: StageHeight }) {
+export function ExampleFrame({ name, children, code, full = false, fixed = false, center = false, constrained = false, stageHeight, maxWidth }: { name: string; children: ReactNode; code?: string; full?: boolean; fixed?: boolean; center?: boolean; constrained?: boolean; stageHeight?: StageHeight; maxWidth?: number | string }) {
   const sizeClass = stageHeight === "sm" ? styles.exampleStageSm : stageHeight === "md" ? styles.exampleStageMd : stageHeight === "lg" ? styles.exampleStageLg : "";
+  const content = maxWidth !== undefined ? (
+    <div style={{ width: "100%", maxWidth, marginInline: "auto" }}>{children}</div>
+  ) : children;
   return (
     <div className={styles.example} data-doc-example>
-      <div className={`${styles.exampleStage} ${full ? styles.exampleStageFull : ""} ${fixed ? styles.exampleStageFixed : ""} ${center ? styles.exampleStageCentered : ""} ${constrained ? styles.exampleStageConstrained : ""} ${sizeClass}`} data-surface={cardSurfaceExamples.has(name) ? "card" : undefined}>{children}</div>
+      <div className={`${styles.exampleStage} ${full ? styles.exampleStageFull : ""} ${fixed ? styles.exampleStageFixed : ""} ${center ? styles.exampleStageCentered : ""} ${constrained ? styles.exampleStageConstrained : ""} ${sizeClass}`} data-surface={cardSurfaceExamples.has(name) ? "card" : undefined}>{content}</div>
       {code && (
         <div className={styles.exampleCode}>
           <ExampleCode code={codeWithImport(name, code)} />
@@ -127,7 +139,7 @@ export async function Preview({ name }: { name: string }) {
   return (
     <>
       <Heading as="h2" className={shell.srOnly} data-doc-skip>Preview</Heading>
-      <ExampleFrame name={name} code={hero.code} full center={centeredExamples.has(name)} constrained={constrainedExamples.has(name)} fixed={hero.fixed} stageHeight={hero.stageHeight}>
+      <ExampleFrame name={name} code={hero.code} full fixed={hero.fixed} {...stageProps(name, hero)}>
         {hero.node}
       </ExampleFrame>
     </>
@@ -148,7 +160,7 @@ export async function Examples({ name }: { name: string }) {
       <section key={e.title} className={styles.exampleSection} aria-labelledby={id}>
         <Heading as="h3" size={6} id={id}>{e.title}</Heading>
         {e.description && <p className={styles.exampleNote}>{e.description}</p>}
-        <ExampleFrame name={name} code={e.code} full={full} center={centeredExamples.has(name)} constrained={constrainedExamples.has(name)} fixed={fixed} stageHeight={e.stageHeight}>{e.node}</ExampleFrame>
+        <ExampleFrame name={name} code={e.code} full={full} fixed={fixed} {...stageProps(name, e)}>{e.node}</ExampleFrame>
       </section>
     );
   });

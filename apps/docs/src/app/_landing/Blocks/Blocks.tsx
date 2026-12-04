@@ -31,6 +31,9 @@ import {
   TableRow,
   Text,
   VisuallyHidden,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
 } from "@sireui/ui";
 import {
   ChartBarIcon,
@@ -39,6 +42,7 @@ import {
   CalendarIcon,
   BackspaceIcon,
   BoundingBoxIcon,
+  DotsThreeCircleIcon,
   CodeIcon,
   DatabaseIcon,
   FileTextIcon,
@@ -247,6 +251,13 @@ const repoFiles = [
   ["apps/docs", "fixing small icon bug prop", "14 hours ago"],
 ] as const;
 
+const repoMeta = {
+  message: "Merge pull request #27 from javalzu/pre-release",
+  hash: "2f3f3d",
+  time: "10 hours ago",
+  commits: "121 commits",
+};
+
 function Repository() {
   return (
     <Block
@@ -256,39 +267,86 @@ function Repository() {
       className={styles.repositoryBlock}
     >
       <div className={styles.repoShell}>
-        <div className={styles.repoHeader}>
-          <div className={styles.repoIdentity}>
-            <Avatar name="javalzu" src={spaceImage.src} size="sm" />
-            <div className={styles.repoTitle}>
-              <div className={styles.repoNameRow}>
-                <Text weight="medium">javalzu</Text>
-                <Text variant="caption" size="lg" tone="muted">
-                  Merge pull request #27 from javalzu/pre-release
-                </Text>
-                <CheckIcon className={styles.repoCheckIcon} />
+        <Collapsible>
+          <div className={styles.repoHeader}>
+            <div className={styles.repoIdentity}>
+              <Avatar name="javalzu" src={spaceImage.src} size="sm" />
+              <div className={styles.repoTitle}>
+                <div className={styles.repoNameRow}>
+                  <Text weight="medium">javalzu</Text>
+                  <span className={styles.repoHeaderMerge}>
+                    <CheckIcon className={styles.repoCheckIcon} />
+                    <Text
+                      variant="caption"
+                      size="lg"
+                      tone="muted"
+                      truncate
+                      className={styles.repoMessage}
+                    >
+                      {repoMeta.message}
+                    </Text>
+                  </span>
+                  <Text variant="caption" size="lg" tone="muted">
+                    {repoMeta.time}
+                  </Text>
+                </div>
               </div>
             </div>
-          </div>
-          <div className={styles.repoActions}>
-            <span className={`${styles.repoCommit} ${styles.repoCommitMeta}`}>
+            <div className={styles.repoActions}>
               <Text variant="caption" size="lg" tone="subtle">
-                2f3f3d
+                {repoMeta.hash}
               </Text>
-              <span className={styles.repoCommitDot} aria-hidden="true">
-                ·
+              <span
+                className={`${styles.repoCommit} ${styles.repoCommitCount}`}
+              >
+                <ClockIcon />
+                <Text variant="caption" size="lg">
+                  {repoMeta.commits}
+                </Text>
               </span>
-              <Text variant="caption" size="lg" tone="subtle">
-                10 hours ago
-              </Text>
-            </span>
-            <span className={`${styles.repoCommit} ${styles.repoCommitCount}`}>
-              <ClockIcon />
-              <Text variant="caption" size="lg">
-                121 commits
-              </Text>
-            </span>
+            </div>
+            <CollapsibleTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="md"
+                  aria-label="Show repository details"
+                  startIcon={<DotsThreeCircleIcon />}
+                  className={styles.repoDetailsTrigger}
+                />
+              }
+            />
           </div>
-        </div>
+          <CollapsibleContent className={styles.repoDetailsPanel}>
+            <div className={styles.repoDetailsBody}>
+              <span className={styles.repoMerge}>
+                <CheckIcon className={styles.repoCheckIcon} />
+                <Text variant="caption" size="lg" tone="muted">
+                  {repoMeta.message}
+                </Text>
+              </span>
+              <div className={styles.repoDetailsMeta}>
+                <span className={styles.repoCommit}>
+                  <Text variant="caption" size="lg" tone="subtle">
+                    {repoMeta.hash}
+                  </Text>
+                  <span className={styles.repoCommitDot} aria-hidden="true">
+                    ·
+                  </span>
+                  <Text variant="caption" size="lg" tone="subtle">
+                    {repoMeta.time}
+                  </Text>
+                </span>
+                <span className={styles.repoCommit}>
+                  <ClockIcon />
+                  <Text variant="caption" size="lg">
+                    {repoMeta.commits}
+                  </Text>
+                </span>
+              </div>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
         <Table aria-label="Repository files" className={styles.repoTable}>
           <TableCaption hidden>
             Repository files and recent commits
@@ -299,16 +357,16 @@ function Repository() {
                 <TableCell>
                   <span className={styles.repoFile}>
                     <FileTextIcon size="sm" />
-                    {name}
+                    <span className={styles.repoFileName}>{name}</span>
                   </span>
                 </TableCell>
                 <TableCell>
-                  <Text variant="caption" size="lg" tone="subtle">
+                  <Text variant="caption" size="lg" tone="subtle" truncate>
                     {name === ".changeset" ? "initial setup" : message}
                   </Text>
                 </TableCell>
                 <TableCell align="end">
-                  <Text variant="caption" size="lg" tone="subtle">
+                  <Text variant="caption" size="lg" tone="subtle" truncate>
                     {time}
                   </Text>
                 </TableCell>

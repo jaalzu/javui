@@ -77,6 +77,19 @@
   }
 }
 
+/* 3-column range: Usage would drop alone into an empty row. Let the auth
+   blocks become direct grid children so the row fills as Usage | Log in | Pro,
+   with Repository on its own full-width row. */
+@media (min-width: 64.0625rem) and (max-width: 80rem) {
+  .authRow {
+    display: contents;
+  }
+
+  .authRow .repositoryBlock {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 64rem) {
   .blocks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -248,6 +261,15 @@
   margin-top: calc(var(--space-2) * -1);
 }
 
+/* Demo only: tighten the distance between breadcrumb items. */
+.controlBreadcrumb :global(ol) {
+  gap: calc(var(--space-1) / 2);
+}
+
+.controlBreadcrumb :global(li) {
+  gap: calc(var(--space-1) / 2);
+}
+
 .controlBreadcrumb :global(button) {
   background: transparent;
 }
@@ -304,6 +326,7 @@
 }
 
 .repoShell {
+  container-type: inline-size;
   overflow: hidden;
   border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-lg);
@@ -334,6 +357,10 @@
 }
 
 .repoTitle {
+  min-width: 0;
+}
+
+.repoIdentity {
   min-width: 0;
 }
 
@@ -390,10 +417,100 @@
   border-radius: 0;
 }
 
+.repoTable :global(table) {
+  table-layout: fixed;
+}
+
+/* Long paths, messages and dates are clipped with an ellipsis instead of
+   wrapping or pushing the table wider. */
+.repoTable :global(td) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repoTable :global(td):nth-child(1) {
+  width: 46%;
+}
+
+.repoTable :global(td):nth-child(3) {
+  width: 18%;
+}
+
 .repoFile {
+  min-width: 0;
   gap: var(--space-2);
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
+}
+
+.repoFile > :global(svg) {
+  flex: 0 0 auto;
+}
+
+.repoFileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repoMessage {
+  min-width: 0;
+}
+
+/* Details toggle: hidden on wide headers, shown once the header gets too
+   tight for the full commit meta (see the container query below). */
+.repoDetailsTrigger {
+  display: none;
+  flex: 0 0 auto;
+}
+
+.repoHeaderMerge,
+.repoMerge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.repoDetailsPanel {
+  display: none;
+}
+
+/* The library wraps the panel content; drop its padding so the body owns it. */
+.repoDetailsPanel > div {
+  padding: 0;
+}
+
+.repoDetailsBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+  background: var(--color-sunken);
+}
+
+.repoDetailsMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+@container (max-width: 30rem) {
+  .repoActions,
+  .repoHeaderMerge {
+    display: none;
+  }
+
+  .repoDetailsTrigger {
+    display: inline-flex;
+  }
+
+  .repoDetailsPanel {
+    display: block;
+  }
 }
 
 .shortSlider :global(label) {

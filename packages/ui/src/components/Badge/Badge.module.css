@@ -28,7 +28,7 @@
 /* Sizes */
 .sm {
   --icon-size: var(--size-icon-xs);
-  --badge-gap: var(--icon-gap-sm);
+  --badge-gap: var(--icon-gap-xs);
   height: 1.25rem;
   padding-inline: var(--space-2);
   font-size: var(--font-size-12);
@@ -37,7 +37,7 @@
 
 .md {
   --icon-size: var(--size-icon-sm);
-  --badge-gap: var(--icon-gap-md);
+  --badge-gap: var(--space-1);
   height: 1.5rem;
   font-size: var(--font-size-13);
   line-height: 1rem;
@@ -45,7 +45,7 @@
 
 .lg {
   --icon-size: var(--size-icon-md);
-  --badge-gap: var(--icon-gap-lg);
+  --badge-gap: var(--space-1-5);
   height: 1.75rem;
   padding-inline: var(--space-3);
   font-size: var(--font-size-14);

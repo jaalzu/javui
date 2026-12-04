@@ -128,8 +128,11 @@
   stroke-width: 16px;
 }
 
-.minusIcon {
+.box:not([data-indeterminate]) .minusIcon {
   display: none;
+}
+
+.minusIcon {
   stroke: currentColor;
   stroke-width: 21.33px;
   stroke-linejoin: round;

@@ -122,14 +122,14 @@ export const examples: Example[] = [
 <Button href="/docs" variant="secondary" endIcon={<ArrowRightIcon />}>Continue</Button>
 <Button href="https://example.com" target="_blank">Open site</Button>`,
     <Stack direction="row" gap="3" wrap align="center">
-      <Button href="/docs/installation">Get started</Button>
-      <Button href="/docs" variant="secondary">
+      <Button href="#get-started">Get started</Button>
+      <Button href="#docs" variant="secondary">
         Docs
       </Button>
-      <Button href="/docs" variant="secondary" endIcon={<ArrowRightIcon />}>
+      <Button href="#continue" variant="secondary" endIcon={<ArrowRightIcon />}>
         Continue
       </Button>
-      <Button href="https://example.com" target="_blank">
+      <Button href="#open-site">
         Open site
       </Button>
     </Stack>,

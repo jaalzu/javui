@@ -89,7 +89,13 @@ export function Badge({
   });
 
   const spinner = loading ? (
-    <Spinner size="sm" label="" role="presentation" aria-hidden="true" />
+    <Spinner
+      size="sm"
+      label=""
+      role="presentation"
+      aria-hidden="true"
+      style={{ width: "var(--icon-size)", height: "var(--icon-size)" }}
+    />
   ) : null;
 
   const ariaLabel = rest["aria-label"];

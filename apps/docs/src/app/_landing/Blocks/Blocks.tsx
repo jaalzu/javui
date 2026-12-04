@@ -42,6 +42,7 @@ import {
   CodeIcon,
   DatabaseIcon,
   FileTextIcon,
+  FireIcon,
   GearIcon,
   InfoIcon,
   MinusIcon,
@@ -687,7 +688,11 @@ function Plan() {
     <Block
       id="blk-plan"
       title="Pro"
-      action={<Badge variant="brand">Popular</Badge>}
+      action={
+        <Badge variant="inverted" startIcon={<FireIcon />}>
+          Popular
+        </Badge>
+      }
     >
       <p className={`${styles.price} ${styles.highlight}`}>
         <span className={styles.priceNumber}>$12</span>{" "}

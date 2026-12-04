@@ -46,17 +46,25 @@ export const examples: Example[] = [
   ),
   ex(
     "With icon",
-    `<Badge variant="success" startIcon={<CheckIcon />}>Success</Badge>
-<Badge variant="outline" endIcon={<ArrowRightIcon />}>Open</Badge>`,
+    `<Badge variant="success" startIcon={<CheckIcon size="xs" />}>Success</Badge>
+<Badge variant="outline" endIcon={<ArrowRightIcon size="xs" />}>Open</Badge>
+<Badge variant="inverted" startIcon={<CheckIcon size="xs" />} endIcon={<ArrowRightIcon size="xs" />}>Both</Badge>`,
     <Stack direction="row" gap="2" wrap align="center">
-      <Badge variant="success" startIcon={<CheckIcon />}>
+      <Badge variant="success" startIcon={<CheckIcon size="xs" />}>
         Success
       </Badge>
-      <Badge variant="outline" endIcon={<ArrowRightIcon />}>
+      <Badge variant="outline" endIcon={<ArrowRightIcon size="xs" />}>
         Open
       </Badge>
+      <Badge
+        variant="inverted"
+        startIcon={<CheckIcon size="xs" />}
+        endIcon={<ArrowRightIcon size="xs" />}
+      >
+        Both
+      </Badge>
     </Stack>,
-    "You can render an icon inside the badge. At the start or at the end",
+    "You can render an icon inside the badge. At the start, at the end, or both.",
   ),
   ex(
     "With Spinner",

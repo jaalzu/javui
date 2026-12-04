@@ -63,6 +63,7 @@
 
 .inherit {
   color: inherit;
+  text-decoration-color: currentColor;
 }
 }
 

@@ -41,6 +41,25 @@
   display: none;
 }
 
+.searchButtonFull {
+  height: calc(var(--size-control-sm) + var(--space-1));
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 var(--space-2);
+  border-color: var(--color-border-emphasis);
+  background: transparent;
+}
+
+.searchButtonFull .searchText {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: nowrap;
+}
+
 @media (min-width: 48rem) {
   .searchButton {
     height: calc(var(--size-control-sm) + var(--space-1));

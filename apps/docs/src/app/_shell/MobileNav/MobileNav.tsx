@@ -3,6 +3,8 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Button, Link } from "@sireui/ui";
+import { Search, type SearchItem } from "@/app/_shell/Search/Search";
+import { ThemeSwitcher } from "@/app/_shell/ThemeSwitcher/ThemeSwitcher";
 import styles from "./MobileNav.module.css";
 
 type NavLink = { href: string; label: string };
@@ -14,7 +16,13 @@ type Group = { title: string; links: NavLink[] };
  * anchored below the header. Built on Base UI Dialog (non-modal), so Escape and
  * outside presses close it.
  */
-export function MobileNav({ groups }: { groups: Group[] }) {
+export function MobileNav({
+  groups,
+  searchItems,
+}: {
+  groups: Group[];
+  searchItems: SearchItem[];
+}) {
   const [open, setOpen] = useState(false);
 
   // If the window grows past the mobile layout while the menu is open, close it.
@@ -45,6 +53,12 @@ export function MobileNav({ groups }: { groups: Group[] }) {
       />
       <BaseDialog.Portal>
         <BaseDialog.Popup className={styles.menuPanel}>
+          <div className={styles.menuTopRow}>
+            <div className={styles.menuSearch}>
+              <Search items={searchItems} fullWidth />
+            </div>
+            <ThemeSwitcher />
+          </div>
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/click-events-have-key-events */}
           <nav
             aria-label="Site and documentation"

@@ -7,14 +7,12 @@ import {
   Badge,
   Breadcrumb,
   Button,
-  ButtonGroup,
   Card,
   Checkbox,
   RadioGroup,
   Heading,
   Input,
   Radio,
-  Menu,
   Modal,
   ModalClose,
   ModalContent,
@@ -48,15 +46,14 @@ import {
   FileTextIcon,
   FireIcon,
   GearIcon,
-  InfoIcon,
   MinusIcon,
   MagnifyingGlassIcon,
   NetworkIcon,
   PulseIcon,
   SlackLogoIcon,
-  SparkleIcon,
   XIcon,
 } from "@/icons";
+import { Block } from "./Block";
 import { Mark } from "@/app/_shell/Logo/Logo";
 import cursorLight from "../imgs/cursor_light.svg";
 import cursorDark from "../imgs/cursor_dark.svg";
@@ -67,72 +64,6 @@ import opencodeLight from "../imgs/opencode.svg";
 import opencodeDark from "../imgs/opencode-dark.svg";
 import spaceImage from "../imgs/space.jpg";
 import styles from "./Blocks.module.css";
-
-const cardPadding = {
-  "--block-pad": "calc(var(--space-4) + var(--space-1) / 2)",
-  paddingInline: "var(--block-pad)",
-  paddingBlock: "var(--block-pad)",
-} as CSSProperties;
-
-/** Shared shell for every block: a surface card with a title, optional description and action. */
-function Block({
-  id,
-  title,
-  description,
-  action,
-  titleClassName,
-  descriptionClassName,
-  beforeHeader,
-  hideHeader = false,
-  className,
-  children,
-}: {
-  id: string;
-  title: string;
-  description?: string;
-  action?: ReactNode;
-  titleClassName?: string;
-  descriptionClassName?: string;
-  beforeHeader?: ReactNode;
-  hideHeader?: boolean;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <Card
-      as="section"
-      variant="surface"
-      className={`${styles.block} ${className ?? ""}`}
-      style={cardPadding}
-      aria-labelledby={id}
-    >
-      <Stack gap="4">
-        {beforeHeader}
-        {!hideHeader && (
-          <div className={styles.blockHead}>
-            <Stack gap="1">
-              <Heading as="h3" size={6} id={id} className={titleClassName}>
-                {title}
-              </Heading>
-              {description && (
-                <Text
-                  variant="caption"
-                  size="lg"
-                  tone="muted"
-                  className={descriptionClassName}
-                >
-                  {description}
-                </Text>
-              )}
-            </Stack>
-            {action}
-          </div>
-        )}
-        {children}
-      </Stack>
-    </Card>
-  );
-}
 
 /* ---------- Controls ---------- */
 
@@ -734,7 +665,16 @@ function SignIn() {
         >
           Don&apos;t have an account?
           <br />
-          <Link href="/docs">Sign up</Link>
+          <Link
+            href="#"
+            onClick={(e) => e.preventDefault()}
+            style={{
+              color: "var(--color-brand-solid)",
+              textDecorationColor: "currentColor",
+            }}
+          >
+            Sign up
+          </Link>
         </Text>
       </div>
     </Block>
@@ -777,7 +717,7 @@ function Plan() {
           Priority support
         </li>
       </ul>
-      <Button href="/docs/installation">Choose Pro</Button>
+      <Button>Choose Pro</Button>
     </Block>
   );
 }

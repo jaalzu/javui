@@ -254,8 +254,8 @@ export const examples: Example[] = [
   >
     <form id="modal-profile-form" onSubmit={save}>
       <Stack gap="3">
-        <Field label="Name"><Input size="sm" value={name} onChange={changeName} /></Field>
-        <Field label="Email"><Input size="sm" type="email" autoComplete="email" /></Field>
+        <Field label="Name"><Input size="md" value={name} onChange={changeName} /></Field>
+        <Field label="Email"><Input size="md" type="email" autoComplete="email" /></Field>
       </Stack>
     </form>
     <Modal

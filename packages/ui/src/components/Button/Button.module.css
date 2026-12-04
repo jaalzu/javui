@@ -13,7 +13,7 @@
   --btn-icon: var(--size-icon-md);
   --btn-radius: var(--radius-md);
   --btn-press-scale: 1;
-  --btn-press-filter: brightness(1.08);
+  --btn-press-filter: brightness(1.18);
   --icon-size: var(--btn-icon); /* Slot icons follow the button size. */
   gap: var(--btn-gap);
   min-width: var(--size-target-min);
@@ -69,11 +69,15 @@
   background-color: var(--btn-bg-hover);
 }
 
-/* Press: optional scale and brightness via CSS custom properties. */
+/* Press: color shift by default; optional scale via the `pressScale` prop. */
 .button:active:not([data-disabled]),
 .button[data-force="active"]:not([data-disabled]) {
-  transform: scale(var(--btn-press-scale));
   filter: var(--btn-press-filter);
+}
+
+.pressScale:active:not([data-disabled]),
+.pressScale[data-force="active"]:not([data-disabled]) {
+  transform: scale(var(--btn-press-scale));
 }
 
 .button:focus-visible,

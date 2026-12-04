@@ -21,11 +21,11 @@ const accordionItems = [
 
 export const hero = defineHero(
   `<Accordion
- 
+  multiple
   defaultValue={["a", "b", "c"]}
   items={items}
 />`,
-  <Accordion defaultValue={["a", "b", "c"]} items={accordionItems} />,
+  <Accordion multiple defaultValue={["a", "b", "c"]} items={accordionItems} />,
   { stageHeight: "lg", fixed: true },
 );
 

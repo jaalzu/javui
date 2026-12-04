@@ -30,6 +30,7 @@
   line-height: 1;
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   user-select: none;
   transform-origin: center;
@@ -241,10 +242,6 @@
   cursor: progress;
 }
 
-/* Centers the cap height of the label on the icon. */
-.label {
-  text-box: trim-both cap alphabetic;
-}
 }
 
 /* `composes` must stay outside `@layer ui`: Turbopack rejects nested composes. */

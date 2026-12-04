@@ -676,7 +676,16 @@ function SignIn() {
         >
           Don&apos;t have an account?
           <br />
-          <Link href="/docs">Sign up</Link>
+          <Link
+            href="#"
+            onClick={(e) => e.preventDefault()}
+            style={{
+              color: "var(--color-brand-solid)",
+              textDecorationColor: "currentColor",
+            }}
+          >
+            Sign up
+          </Link>
         </Text>
       </div>
     </Block>
@@ -719,7 +728,7 @@ function Plan() {
           Priority support
         </li>
       </ul>
-      <Button href="/docs/installation">Choose Pro</Button>
+      <Button>Choose Pro</Button>
     </Block>
   );
 }

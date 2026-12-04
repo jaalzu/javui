@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@sireui/ui";
 import styles from "./SiteHeader.module.css";
@@ -31,21 +31,9 @@ export function MainNav({ links }: { links: NavLink[] }) {
     el.setAttribute("data-glow", "");
   }, []);
 
-  const rest = useCallback(() => {
-    const current = list.current?.querySelector('a[aria-current="page"]');
-    place(current?.closest("li"));
+  const clear = useCallback(() => {
+    place(null);
   }, [place]);
-
-  // En mobile el nav está en display:none (offsetLeft/offsetWidth = 0); el observer vuelve a
-  // medir al cruzar los 48rem y al redimensionar, para que el glow aparezca en la página activa.
-  useEffect(() => {
-    rest();
-    const el = list.current;
-    if (!el) return;
-    const observer = new ResizeObserver(() => rest());
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [pathname, rest]);
 
   const onOver = (e: React.SyntheticEvent) =>
     place((e.target as HTMLElement).closest("li"));
@@ -57,8 +45,8 @@ export function MainNav({ links }: { links: NavLink[] }) {
         className={styles.navList}
         onPointerOver={onOver}
         onFocus={onOver}
-        onPointerLeave={rest}
-        onBlur={rest}
+        onPointerLeave={clear}
+        onBlur={clear}
       >
         {links.map((l) => (
           <li key={l.href}>

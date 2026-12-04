@@ -19,9 +19,11 @@ export const hero = defineHero(
   <Button>Primary</Button>
   <Button variant="secondary">Secondary</Button>
   <Button variant="ghost">Ghost</Button>
-  <Button variant="accent">Ghost</Button>
+  <Button variant="accent">Accent</Button>
   <Button variant="outline">Outline</Button>
   <Button variant="danger">Danger</Button>
+  <Button variant="secondary" startIcon={<CheckIcon />}>Done</Button>
+  <Button loading aria-label="Loading" startIcon={<FloppyDiskIcon />} />
 </Stack>`,
   <Stack direction="row" gap="3" wrap align="center" justify="center">
     <Button>Primary</Button>
@@ -29,8 +31,11 @@ export const hero = defineHero(
     <Button variant="ghost">Ghost</Button>
     <Button variant="accent">Accent</Button>
     <Button variant="outline">Outline</Button>
-
     <Button variant="danger">Danger</Button>
+    <Button variant="secondary" startIcon={check}>
+      Done
+    </Button>
+    <Button loading aria-label="Loading" startIcon={floppyDisk} />
   </Stack>,
 );
 
@@ -109,29 +114,35 @@ export const examples: Example[] = [
   ),
   ex(
     "With icon",
-    `<Button variant="secondary" startIcon={<CheckIcon />}>Done</Button>`,
-    <Button variant="secondary" startIcon={check}>
-      Done
-    </Button>,
+    `<Button variant="secondary" startIcon={<CheckIcon />}>Done</Button>
+<Button variant="secondary" endIcon={<ArrowRightIcon />}>Next</Button>`,
+    <Stack direction="row" gap="3" align="center" wrap>
+      <Button variant="secondary" startIcon={check}>
+        Done
+      </Button>
+      <Button variant="secondary" endIcon={<ArrowRightIcon />}>
+        Next
+      </Button>
+    </Stack>,
     "You can place in the start or in the end.",
   ),
   ex(
     "As a link",
-    `<Button href="/docs/installation">Get started</Button>
-<Button href="/docs" variant="secondary">Docs</Button>
+    `<Button href="/docs" variant="secondary">Docs</Button>
 <Button href="/docs" variant="secondary" endIcon={<ArrowRightIcon />}>Continue</Button>
-<Button href="https://example.com" target="_blank">Open site</Button>`,
+<Button href="https://example.com" target="_blank" aria-label="Open site" startIcon={<ArrowRightIcon />} />`,
     <Stack direction="row" gap="3" wrap align="center">
-      <Button href="#get-started">Get started</Button>
       <Button href="#docs" variant="secondary">
         Docs
       </Button>
       <Button href="#continue" variant="secondary" endIcon={<ArrowRightIcon />}>
         Continue
       </Button>
-      <Button href="#open-site">
-        Open site
-      </Button>
+      <Button
+        href="#open-site"
+        aria-label="Open site"
+        startIcon={<ArrowRightIcon />}
+      />
     </Stack>,
     "With `href` it renders a link; without it, a button.",
   ),

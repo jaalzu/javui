@@ -44,6 +44,11 @@ type ButtonSharedProps = {
    * @default false
    */
   pill?: boolean;
+  /**
+   * Scales the button down slightly while pressed. By default, pressing only shifts the color.
+   * @default false
+   */
+  pressScale?: boolean;
   className?: string;
 };
 
@@ -161,6 +166,7 @@ export function Button(props: ButtonProps) {
       variant = "primary",
       size = groupSize ?? "md",
       pill = false,
+      pressScale = false,
       startIcon,
       endIcon,
       className,
@@ -181,6 +187,7 @@ export function Button(props: ButtonProps) {
           styles[variant],
           styles[size],
           pill && styles.pill,
+          pressScale && styles.pressScale,
           styles.asLink,
           className,
         )}
@@ -199,6 +206,7 @@ export function Button(props: ButtonProps) {
     variant = "primary",
     size = groupSize ?? "md",
     pill = false,
+    pressScale = false,
     type = "button",
     loading: isLoading = false,
     startIcon,
@@ -218,6 +226,7 @@ export function Button(props: ButtonProps) {
         styles[variant],
         styles[size],
         pill && styles.pill,
+        pressScale && styles.pressScale,
         className,
       )}
       disabled={disabled || isLoading}

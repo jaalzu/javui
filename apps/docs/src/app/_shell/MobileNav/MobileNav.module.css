@@ -81,6 +81,19 @@
   overflow: hidden;
 }
 
+.menuTopRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3) 0;
+  padding-left: var(--space-5);
+}
+
+.menuSearch {
+  flex: 1;
+  min-width: 0;
+}
+
 .menuNav {
   display: grid;
   gap: var(--space-8);

@@ -56,14 +56,14 @@ export function ModalFormExample() {
             <Stack gap="3">
               <Field label="Name">
                 <Input
-                  size="sm"
+                  size="md"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   autoComplete="name"
                 />
               </Field>
               <Field label="Email">
-                <Input size="sm" type="email" autoComplete="email" defaultValue="ada@example.com" />
+                <Input size="md" type="email" autoComplete="email" defaultValue="ada@example.com" />
               </Field>
             </Stack>
           </form>

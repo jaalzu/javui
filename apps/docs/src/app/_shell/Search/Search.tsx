@@ -47,7 +47,13 @@ function score(item: SearchItem, q: string): number {
  * Site search. A button in the header opens a native modal dialog with a combobox: type to filter docs pages and
  * components, move with the arrow keys, Enter opens the result. Opens with Ctrl/⌘ + K or "/".
  */
-export function Search({ items }: { items: SearchItem[] }) {
+export function Search({
+  items,
+  fullWidth = false,
+}: {
+  items: SearchItem[];
+  fullWidth?: boolean;
+}) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -120,7 +126,15 @@ export function Search({ items }: { items: SearchItem[] }) {
 
   return (
     <>
-      <button type="button" className={styles.searchButton} onClick={open}>
+      <button
+        type="button"
+        className={
+          fullWidth
+            ? `${styles.searchButton} ${styles.searchButtonFull}`
+            : styles.searchButton
+        }
+        onClick={open}
+      >
         <MagnifyingGlassIcon size="md" className={styles.searchIcon} />
         <span className={styles.searchText}>Search documentation</span>
         <span className={styles.searchKeys} aria-hidden="true">

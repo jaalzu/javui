@@ -26,6 +26,7 @@ import { FacebookLogo as FacebookLogoIconGlyph } from "@phosphor-icons/react/ssr
 import { FileCsv as FileCsvIconGlyph } from "@phosphor-icons/react/ssr";
 import { FilePdf as FilePdfIconGlyph } from "@phosphor-icons/react/ssr";
 import { FileText as FileTextIconGlyph } from "@phosphor-icons/react/ssr";
+import { Fire as FireIconGlyph } from "@phosphor-icons/react/ssr";
 import { FloppyDisk as FloppyDiskIconGlyph } from "@phosphor-icons/react/ssr";
 import { Gear as GearIconGlyph } from "@phosphor-icons/react/ssr";
 import { GithubLogo as GithubLogoIconGlyph } from "@phosphor-icons/react/ssr";
@@ -106,6 +107,7 @@ export const FacebookLogoIcon = wrap(FacebookLogoIconGlyph, "FacebookLogoIcon");
 export const FileCsvIcon = wrap(FileCsvIconGlyph, "FileCsvIcon");
 export const FilePdfIcon = wrap(FilePdfIconGlyph, "FilePdfIcon");
 export const FileTextIcon = wrap(FileTextIconGlyph, "FileTextIcon");
+export const FireIcon = wrap(FireIconGlyph, "FireIcon");
 export const FloppyDiskIcon = wrap(FloppyDiskIconGlyph, "FloppyDiskIcon");
 export const GearIcon = wrap(GearIconGlyph, "GearIcon");
 export const GithubLogoIcon = wrap(GithubLogoIconGlyph, "GithubLogoIcon");
